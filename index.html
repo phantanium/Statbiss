@@ -62,13 +62,24 @@ aside{top:56px!important;max-height:calc(100vh - 56px)!important}
 .mch{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline;margin-bottom:8px}.mch b{color:var(--teal);font-size:17px}
 .msc{font-size:14px;color:var(--mut);font-weight:600}
 .mc .qc{margin:10px 0}.qno{font-weight:800;color:var(--teal)}
+
+.nol{border:1px solid var(--line);border-left:6px solid var(--navy);background:var(--panel);border-radius:10px;padding:14px 18px;margin:1.2em 0 1.6em}
+:root[data-theme=dark] .nol,.nol{--x:0}
+.nolh{font-weight:800;color:var(--head);font-size:18px;margin:0 0 .4em}
+.nol .card{background:var(--bg)}
+.kam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.kam div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;break-inside:avoid}.kam b{color:var(--teal)}.kam p{margin:.25em 0 0;font-size:15px}
+.slot{font-family:monospace;font-size:20px;letter-spacing:4px}
+.ztab td,.ztab th{text-align:center}.ztab .hz{background:#fde68a;color:#111;font-weight:800}
+.ex .exh{font-weight:800;color:var(--head);margin:.6em 0 .2em}.ex ol{margin:.2em 0;padding-left:1.3em}.ex ol li{margin:.35em 0}.ex ul{margin:.2em 0;padding-left:1.2em}.ex ul li{margin:.25em 0}
+.ing{background:var(--tealbg);border-left:4px solid var(--teal);padding:7px 11px;border-radius:0 6px 6px 0;margin:.7em 0 0}
 .lnk{background:none;border:0;color:var(--teal);font:600 14px inherit;font-family:inherit;cursor:pointer;min-height:40px;padding:0 4px;text-decoration:underline}
 </style>
 </head>
 <body>
 <header class="top"><div class="ti">
  <span class="brand">Statbis <span>UAS</span></span>
- <nav class="tabs" aria-label="Tab"><a href="#modul" data-t="modul">Modul</a><a href="#drill" data-t="drill">Bank Soal Drill</a><a href="#ringkas" data-t="ringkas">Cheat Sheet</a></nav>
+ <nav class="tabs" aria-label="Tab"><a href="#modul" data-t="modul">Modul</a><a href="#drill" data-t="drill">Paket 45 Soal</a><a href="#ringkas" data-t="ringkas">Cheat Sheet</a></nav>
  <button class="btn" id="bPrint" type="button">Cetak / Save PDF</button>
 </div></header>
 <div id="toast" hidden role="status"></div>
@@ -93,7 +104,9 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
 <aside>
  <details id="toc" open><summary>Daftar isi</summary>
  <nav>
-    <a href="#bab1">1 · Regresi sederhana vs berganda</a>
+  <a href="#mulai">Cara pakai &amp; peta soal</a>
+  <a href="#kamus">Kamus istilah</a>
+  <a href="#bab1">1 · Regresi sederhana vs berganda</a>
   <a class="sub" href="#b1-korelasi">Korelasi &amp; determinasi</a>
   <a class="sub" href="#b1-dummy">Variabel dummy &amp; OLS</a>
   <a href="#bab2">2 · Lima uji asumsi klasik</a>
@@ -107,20 +120,80 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
   <a class="sub" href="#b6-bayes">Diagram pohon Bayes</a>
   <a href="#bab7">7 · Distribusi normal (Z-score)</a>
   <a class="sub" href="#b7-pola">6 pola area peluang</a>
-  <a href="#drill">→ Bank soal drill (50)</a>
+  <a href="#drill">→ Paket 45 soal (pola UAS)</a>
   <a href="#cheat">→ Cheat sheet</a>
  </nav></details>
 </aside>
 <main>
+
 <section id="mulai" style="padding:26px 0 6px;border-bottom:1px solid var(--line)">
 <span class="tag">Cara pakai</span>
-<h2>Baca satu bab → jawab micro-check → drill</h2>
-<p class="lead">Setiap bab ditutup dengan 2–3 soal kilat yang langsung dikoreksi. Setelah semua bab selesai, buka tab <a href="#drill">Bank Soal Drill</a> (50 soal, bobotnya mengikuti kisi-kisi UAS 2025 dengan 18 soal output SPSS) untuk latihan cepat. Tombol <b>Cetak / Save PDF</b> mencetak modul dan cheat sheet saja.</p>
+<h2>Baca satu bab → jawab micro-check → kerjakan paket 45 soal</h2>
+<p class="lead">Setiap bab dibuka dengan bagian <b>"Mulai dari nol"</b> yang menjelaskan dengan bahasa sehari-hari, lalu materi inti, lalu 2–3 soal kilat. Setelah semua bab selesai, buka tab <a href="#drill">Paket 45 Soal</a>. Urutan dan porsinya persis seperti kisi-kisi UAS 2025.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Nomor soal UAS</th><th>Topik di kisi-kisi</th><th>Pelajari di modul</th></tr></thead>
+<tbody>
+<tr><td>No. 1–5</td><td>Regresi &amp; korelasi linear sederhana dan berganda</td><td><a href="#bab1">Bab 1</a></td></tr>
+<tr><td>No. 6–10</td><td>Regresi lebih dari satu X, asumsi OLS, variabel dummy</td><td><a href="#b1-dummy">Bab 1 (dummy &amp; OLS)</a> + <a href="#bab2">Bab 2</a></td></tr>
+<tr><td>No. 11–15</td><td>Probabilitas bersyarat &amp; rumus Bayes</td><td><a href="#bab6">Bab 6</a></td></tr>
+<tr><td>No. 16–20</td><td>Menghitung susunan dengan / tanpa memperhatikan urutan</td><td><a href="#bab4">Bab 4</a></td></tr>
+<tr><td>No. 21–25</td><td>Distribusi Binomial, Poisson, Normal</td><td><a href="#bab5">Bab 5</a> + <a href="#bab7">Bab 7</a></td></tr>
+<tr><td>No. 26–45</td><td>Membaca output SPSS &amp; interpretasi regresi</td><td><a href="#bab2">Bab 2</a> + <a href="#bab3">Bab 3</a> (porsi terbesar!)</td></tr>
+</tbody></table></div>
+</section>
+<section id="kamus" style="padding:26px 0 6px;border-bottom:1px solid var(--line)">
+<span class="tag">Sebelum mulai</span>
+<h2>Kamus istilah: kata-kata yang wajib kamu kenal</h2>
+<p class="lead">Kalau baca soal dan ketemu kata yang bikin bingung, balik ke sini.</p>
+<div class="kam">
+<div><b>Variabel</b><p>Sesuatu yang nilainya bisa berubah-ubah. Contoh: harga, jumlah pengunjung, nilai ujian.</p></div>
+<div><b>Variabel bebas (X / independen)</b><p>Yang <i>memengaruhi</i>, sebabnya. Contoh: biaya iklan.</p></div>
+<div><b>Variabel terikat (Y / dependen)</b><p>Yang <i>dipengaruhi</i>, akibatnya. Contoh: penjualan. Di SPSS ditulis "Dependent Variable".</p></div>
+<div><b>Regresi</b><p>Rumus garis lurus untuk <i>menebak</i> Y dari X: ŷ = a + bX.</p></div>
+<div><b>Korelasi (r)</b><p>Angka −1 sampai +1 yang menunjukkan seberapa <i>erat</i> X dan Y bergerak bersama.</p></div>
+<div><b>Konstanta (a)</b><p>Nilai Y kalau semua X = 0. Di SPSS ada di baris "(Constant)".</p></div>
+<div><b>Koefisien regresi (b)</b><p>Berapa Y berubah kalau X naik 1 satuan. Di SPSS ada di kolom "B".</p></div>
+<div><b>Residual / error (e)</b><p>Selisih Y asli dengan Y tebakan garis. Contoh: Y asli 10, tebakan 8, residual = 2.</p></div>
+<div><b>R² (R Square)</b><p>Berapa persen naik-turunnya Y yang bisa dijelaskan oleh X.</p></div>
+<div><b>Sig. (signifikansi / p-value)</b><p>Peluang hasil ini cuma kebetulan. Sig. &lt; 0,05 → bukan kebetulan → "signifikan".</p></div>
+<div><b>α (alfa) = 5%</b><p>Batas toleransi salah yang dipakai, yaitu 0,05. Angka pembanding untuk Sig.</p></div>
+<div><b>n</b><p>Jumlah data / sampel / responden.</p></div>
+<div><b>k</b><p>Jumlah variabel bebas (X), tidak termasuk konstanta.</p></div>
+<div><b>df (derajat bebas)</b><p>Angka bantu di tabel ANOVA: Regression = k, Residual = n − k − 1, Total = n − 1.</p></div>
+<div><b>Simultan vs parsial</b><p>Simultan = semua X bersama-sama (uji F / ANOVA). Parsial = satu-satu (uji t / Coefficients).</p></div>
+<div><b>Peluang / probabilitas</b><p>Angka 0 sampai 1 untuk seberapa mungkin sesuatu terjadi. 0 = mustahil, 1 = pasti.</p></div>
+<div><b>μ (mu) dan σ (sigma)</b><p>μ = rata-rata, σ = simpangan baku (seberapa menyebar data dari rata-rata). σ² = varians.</p></div>
+<div><b>λ (lambda)</b><p>Rata-rata kejadian per interval di distribusi Poisson.</p></div>
+<div><b>∑ (sigma besar)</b><p>"Jumlahkan semua". ∑X = X<sub>1</sub> + X<sub>2</sub> + … + X<sub>n</sub>.</p></div>
+<div><b>! (faktorial)</b><p>5! = 5 × 4 × 3 × 2 × 1 = 120. Ingat 0! = 1.</p></div>
+</div>
 </section>
 <section id="bab1">
 <span class="tag">Bab 1 · Kisi-kisi soal 1–10</span>
 <h2>Regresi linear sederhana vs berganda</h2>
 <p class="lead">Regresi = hubungan <b>fungsional</b> (sebab–akibat, bisa dipakai untuk memprediksi). Korelasi = <b>keeratan</b> hubungan. Dua hal ini sering ditukar di soal pilihan ganda.</p>
+
+<div class="nol"><p class="nolh">Mulai dari nol: apa sih regresi itu?</p>
+<p>Bayangkan kamu jualan es teh. Kamu catat setiap hari: <b>suhu udara (X)</b> dan <b>gelas terjual (Y)</b>. Kalau semua titik digambar di grafik, kelihatan pola: makin panas, makin laku. <b>Regresi</b> adalah cara menarik <b>satu garis lurus yang paling pas</b> melewati titik-titik itu, supaya besok kamu bisa <i>menebak</i> penjualan dari ramalan cuaca.</p>
+<p>Garis lurus selalu punya rumus <b>ŷ = a + bX</b>:</p>
+<ul><li><b>ŷ</b> (dibaca "y topi") = Y tebakan.</li><li><b>a</b> = titik awal: Y saat X = 0.</li><li><b>b</b> = kemiringan: tiap X naik 1, Y berubah sebanyak b. Kalau b positif garisnya naik, kalau b negatif garisnya turun.</li></ul>
+<p>Contoh: ŷ = 20 + 3X. Kalau suhu 30°, tebakannya 20 + 3 × 30 = 110 gelas. Tiap suhu naik 1°, penjualan naik 3 gelas.</p>
+<p><b>Korelasi (r)</b> beda lagi: tidak untuk menebak, hanya mengukur <i>seberapa rapat</i> titik-titik itu mengikuti garis. r = 1 berarti semua titik tepat di garis naik, r = 0 berarti titiknya acak-acakan.</p>
+<h4>Contoh hitung lengkap dari nol (5 data)</h4>
+<div class="scroll"><table>
+<thead><tr><th>No</th><th>X</th><th>Y</th><th>X·Y</th><th>X<sup>2</sup></th><th>Y<sup>2</sup></th></tr></thead>
+<tbody><tr><td>1</td><td>1</td><td>2</td><td>2</td><td>1</td><td>4</td></tr><tr><td>2</td><td>2</td><td>4</td><td>8</td><td>4</td><td>16</td></tr><tr><td>3</td><td>3</td><td>5</td><td>15</td><td>9</td><td>25</td></tr><tr><td>4</td><td>4</td><td>4</td><td>16</td><td>16</td><td>16</td></tr><tr><td>5</td><td>5</td><td>5</td><td>25</td><td>25</td><td>25</td></tr>
+<tr><td><b>∑</b></td><td><b>15</b></td><td><b>20</b></td><td><b>66</b></td><td><b>55</b></td><td><b>86</b></td></tr></tbody></table></div>
+<ol class="step">
+<li><b>Buat tabel bantu</b> seperti di atas: kolom X·Y (kalikan tiap baris), X<sup>2</sup> (X dikuadratkan), dan Y<sup>2</sup>. Lalu jumlahkan tiap kolom.</li>
+<li><b>Hitung b:</b> (n∑XY − ∑X∑Y) ÷ (n∑X<sup>2</sup> − (∑X)<sup>2</sup>) = (5·66 − 15·20) ÷ (5·55 − 15<sup>2</sup>) = (330 − 300) ÷ (275 − 225) = 30 ÷ 50 = <b>0,6</b>.</li>
+<li><b>Hitung a:</b> rata-rata Y − b × rata-rata X = 20/5 − 0,6 × 15/5 = 4 − 1,8 = <b>2,2</b>. Persamaan: <span class="m">ŷ = 2,2 + 0,6X</span>.</li>
+<li><b>Hitung r:</b> pembilangnya sama dengan pembilang b, yaitu 30. Penyebutnya √[(5·55 − 225)(5·86 − 20<sup>2</sup>)] = √(50 × 30) = √1.500 = 38,73. Jadi r = 30 ÷ 38,73 = <b>0,775</b> → positif kuat.</li>
+<li><b>Hitung r<sup>2</sup>:</b> 0,775<sup>2</sup> = <b>0,60</b> → 60% variasi Y dijelaskan X.</li>
+</ol>
+<div class="box tip"><b>Tips Cepat: hemat waktu di kalkulator</b><p>Pembilang b dan pembilang r <b>sama persis</b>. Hitung sekali, pakai dua kali. Bagian X di penyebut r juga sama dengan penyebut b.</p></div>
+</div>
+
 
 <div class="scroll"><table class="stack">
 <thead><tr><th>Aspek</th><th>Regresi linear sederhana</th><th>Regresi linear berganda</th></tr></thead>
@@ -215,6 +288,29 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
 <h2>Lima uji asumsi klasik</h2>
 <p class="lead">Model regresi berganda disebut baik jika memenuhi kriteria <b>BLUE (Best Linear Unbiased Estimator)</b>. BLUE tercapai bila lima asumsi klasik terpenuhi. Contoh di slide memakai data konsumsi ayam: Y = konsumsi ayam per kapita, X1 = pendapatan riil, X2 = harga ayam, X3 = harga ikan, X4 = harga sapi (n = 23).</p>
 
+<div class="nol"><p class="nolh">Mulai dari nol: kenapa harus ada "uji asumsi"?</p>
+<p>Regresi itu seperti resep kue. Hasilnya enak (bisa dipercaya) hanya kalau bahan-bahannya memenuhi syarat. Uji asumsi klasik adalah <b>pemeriksaan bahan</b> sebelum kita percaya pada hasil regresi. Kalau lolos semua, modelnya disebut <b>BLUE</b>.</p>
+<div class="grid2">
+<div class="card"><h4>Normalitas</h4><p><b>Bahasa awam:</b> kesalahan tebakan (residual) harus tersebar seimbang. Kebanyakan kecil, sedikit yang besar, dan sama banyak ke atas dan ke bawah, seperti bentuk lonceng.</p><p><b>Dicek dengan:</b> rasio skewness &amp; kurtosis (−2 s/d +2).</p></div>
+<div class="card"><h4>Autokorelasi</h4><p><b>Bahasa awam:</b> kesalahan hari ini tidak boleh "nyontek" kesalahan kemarin. Kalau kemarin tebakan kita kebesaran lalu hari ini kebesaran lagi, berarti ada pola yang belum masuk model.</p><p><b>Dicek dengan:</b> Durbin-Watson. Paling sering muncul di data runtut waktu (bulanan, tahunan).</p></div>
+<div class="card"><h4>Multikolinieritas</h4><p><b>Bahasa awam:</b> sesama variabel bebas tidak boleh "kembar". Contoh: harga ikan dan harga daging sapi naik bersamaan, jadi SPSS bingung mana yang sebenarnya berpengaruh.</p><p><b>Dicek dengan:</b> VIF (&gt; 10 bermasalah) atau partial correlation (Sig. &lt; 0,05 bermasalah).</p></div>
+<div class="card"><h4>Heteroskedastisitas</h4><p><b>Bahasa awam:</b> besar kesalahan harus kurang lebih sama untuk semua data. Contoh masalahnya: menebak pengeluaran orang kaya jauh lebih meleset daripada orang biasa, sehingga kesalahannya "melebar".</p><p><b>Dicek dengan:</b> Uji Glejser (Sig. &gt; 0,05 aman).</p></div>
+<div class="card"><h4>Linieritas</h4><p><b>Bahasa awam:</b> hubungan X dan Y memang berbentuk garis lurus, bukan melengkung. Kalau aslinya melengkung, garis lurus pasti meleset.</p><p><b>Dicek dengan:</b> ANOVA (Sig. &lt; 0,05 → model linear layak).</p></div>
+<div class="card"><h4>Urutan kerja di SPSS</h4><ol style="margin:0;padding-left:1.2em"><li>Regresi + simpan residual (RES_1).</li><li>Descriptives RES_1 → normalitas.</li><li>Lihat DW di Model Summary → autokorelasi.</li><li>Collinearity diagnostics → VIF.</li><li>Compute abresid = Abs(RES_1), lalu regresikan → Glejser.</li><li>Lihat ANOVA → linieritas.</li></ol></div>
+</div>
+<div class="box trap"><b>Awas Jebakan Ujian! Tabel "arah bagus" tiap uji</b>
+<div class="scroll"><table><thead><tr><th>Uji</th><th>Angka yang dilihat</th><th>Kondisi BAGUS</th></tr></thead><tbody>
+<tr><td>Normalitas</td><td>Rasio = Statistic ÷ Std. Error</td><td>−2 ≤ rasio ≤ +2</td></tr>
+<tr><td>Autokorelasi</td><td>DW</td><td>dU &lt; DW &lt; 4 − dU</td></tr>
+<tr><td>Multikol (VIF)</td><td>VIF</td><td>≤ 10 (kecil)</td></tr>
+<tr><td>Multikol (partial)</td><td>Sig. (2-tailed)</td><td>≥ 0,05 (besar)</td></tr>
+<tr><td>Heteroskedastisitas</td><td>Sig. Glejser</td><td><b>&gt; 0,05 (besar)</b></td></tr>
+<tr><td>Linieritas / uji F</td><td>Sig. ANOVA</td><td><b>&lt; 0,05 (kecil)</b></td></tr>
+</tbody></table></div>
+<p>Perhatikan: untuk Glejser dan partial correlation, Sig. <b>besar</b> justru bagus. Untuk ANOVA, Sig. <b>kecil</b> yang bagus.</p></div>
+</div>
+
+
 <div class="scroll"><table class="stack">
 <thead><tr><th>Uji</th><th>Alat (versi dosen)</th><th>Lolos / aman jika …</th><th>Bermasalah jika …</th></tr></thead>
 <tbody>
@@ -296,7 +392,7 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
 <div class="box trap"><b>Awas Jebakan Ujian! Logikanya terbalik dari uji t biasa</b>
 <p>Di regresi biasa, Sig. &lt; 0,05 itu "bagus" (X berpengaruh). Di Glejser, kalau X signifikan memengaruhi residual, berarti <b>ada heteroskedastisitas</b>.</p>
 <p><b>Sig. &gt; 0,05 → bebas heteroskedastisitas (bagus).</b> Sig. &lt; 0,05 → ada masalah.</p>
-<p>Contoh slide: Sig. X1 = 0,471; X2 = 0,344; X3 = 0,957; X4 = 0,588. Semuanya &gt; 0,05, jadi model <b>tidak mengalami heteroskedastisitas</b>.</p></div>
+<p>Contoh slide: Sig. X1 = 0,513; X2 = 0,344; X3 = 0,971; X4 = 0,592. Semuanya &gt; 0,05, jadi model <b>tidak mengalami heteroskedastisitas</b>.</p></div>
 
 <h3>5. Uji linieritas</h3>
 <p>Menguji apakah hubungan X dan Y memang linear, sehingga model regresi linear layak dipakai. Di materi dan arsip UAS, penentuan model linear/layak dilihat dari <b>output ANOVA</b>: jika <b>Sig. F &lt; 0,05</b>, model regresi linear layak (X secara simultan berpengaruh terhadap Y).</p>
@@ -309,6 +405,32 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
 <span class="tag">Bab 3 · Kisi-kisi soal 26–45 (bobot terbesar)</span>
 <h2>Panduan praktikum membaca output SPSS</h2>
 <p class="lead">Dua puluh soal UAS 2025 berasal dari bab ini. Tabel di bawah meniru tampilan SPSS memakai angka asli dari slide (data konsumsi ayam) dan arsip UAS 2021 (data Customer Loyalty). Angka kunci ditandai <span class="hl">kuning</span>.</p>
+
+<div class="nol"><p class="nolh">Mulai dari nol: cara membaca tabel SPSS tanpa panik</p>
+<p>Output SPSS kelihatan menakutkan karena penuh angka, padahal di tiap tabel kamu hanya perlu <b>2–3 angka</b>. Sisanya bisa diabaikan.</p>
+<h4>1. Cara SPSS menulis angka</h4>
+<ul><li>SPSS memakai <b>titik</b> sebagai desimal dan membuang nol di depan: <code>.943</code> = 0,943; <code>-.688</code> = −0,688.</li>
+<li><code>.000</code> bukan berarti nol persis, tapi "lebih kecil dari 0,0005". Untuk ujian, anggap saja sangat kecil, jadi pasti &lt; 0,05.</li>
+<li>Huruf kecil di pojok angka (misalnya <code>.971<sup>a</sup></code>) adalah tanda catatan kaki. Baca catatannya di bawah tabel.</li></ul>
+<h4>2. Konsep Sig. yang wajib paham</h4>
+<p>Sig. = peluang hasil yang kamu lihat <b>hanya kebetulan</b>. Bayangkan koin yang dilempar 10 kali dan keluar angka 10 kali. Kecil sekali peluangnya kebetulan, jadi kita curiga koinnya curang. Sama halnya: <b>Sig. kecil (&lt; 0,05) = hasilnya bukan kebetulan = signifikan</b>.</p>
+<h4>3. Peta "tabel mana untuk pertanyaan apa"</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Kalau soal bertanya …</th><th>Buka tabel</th><th>Lihat kolom</th></tr></thead><tbody>
+<tr><td>Data normal atau tidak?</td><td>Descriptive Statistics</td><td>Skewness &amp; Kurtosis (Statistic dan Std. Error)</td></tr>
+<tr><td>Seberapa kuat hubungan? Berapa persen dijelaskan?</td><td>Model Summary</td><td>R, R Square, Adjusted R Square</td></tr>
+<tr><td>Ada autokorelasi?</td><td>Model Summary</td><td>Durbin-Watson</td></tr>
+<tr><td>Semua X bersama-sama berpengaruh? Model layak?</td><td>ANOVA</td><td>F dan Sig.</td></tr>
+<tr><td>Berapa n dan k?</td><td>ANOVA</td><td>df</td></tr>
+<tr><td>Persamaan regresinya?</td><td>Coefficients</td><td>B</td></tr>
+<tr><td>Variabel mana yang signifikan sendiri-sendiri?</td><td>Coefficients</td><td>t dan Sig.</td></tr>
+<tr><td>Variabel mana paling dominan?</td><td>Coefficients</td><td>Beta (nilai mutlak terbesar)</td></tr>
+<tr><td>Ada multikolinieritas?</td><td>Coefficients</td><td>Tolerance &amp; VIF</td></tr>
+<tr><td>Ada heteroskedastisitas?</td><td>Coefficients dengan "Dependent: abresid"</td><td>Sig.</td></tr>
+</tbody></table></div>
+<h4>4. Checklist 5 detik sebelum menjawab</h4>
+<ol class="step"><li>Baca <b>judul tabel</b> (Model Summary / ANOVA / Coefficients).</li><li>Baca <b>catatan kaki "Dependent Variable"</b>: Y biasa atau abresid?</li><li>Tentukan kolom yang ditanya (pakai peta di atas).</li><li>Bandingkan angkanya dengan batas (0,05 / 10 / ±2 / dL-dU).</li><li>Tulis kesimpulan dengan template kalimat.</li></ol>
+</div>
+
 
 <style>
 .spss{background:#fff;color:#111;border:1px solid #c9ced6;border-radius:6px;padding:12px 12px 8px;margin:1em 0;font:13px/1.35 Arial,Helvetica,sans-serif;break-inside:avoid;overflow-x:auto}
@@ -385,15 +507,15 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
 <h4>Contoh soal asli UAS 2021 &amp; 2022: tentukan A dan B</h4>
 <div class="spss"><p class="tt">Tabel ANOVA</p>
 <table><thead><tr><th>Sumber Variasi</th><th>df</th><th>SS</th><th>MS</th><th>F</th><th>Significance F</th></tr></thead>
-<tbody><tr><td class="rl">Regression</td><td>1</td><td class="hl">A</td><td>5.973,38</td><td>5,864</td><td>0,04173</td></tr>
-<tr><td class="rl">Residual</td><td>8</td><td>8.148,2</td><td class="hl">B</td><td>…</td><td>…</td></tr>
-<tr><td class="rl">Total</td><td>9</td><td>14.121,6</td><td>…</td><td>…</td><td>…</td></tr></tbody></table></div>
+<tbody><tr><td class="rl">Regression</td><td>1</td><td class="hl">A</td><td>5.973,38</td><td>5,865</td><td>0,04174</td></tr>
+<tr><td class="rl">Residual</td><td>8</td><td>8.148,20</td><td class="hl">B</td><td>…</td><td>…</td></tr>
+<tr><td class="rl">Total</td><td>9</td><td>14.121,58</td><td>…</td><td>…</td><td>…</td></tr></tbody></table></div>
 <ol class="step">
-<li><b>A</b> = SS Total − SS Res = 14.121,6 − 8.148,2 = <b>5.973,4</b>. Bisa juga dari MS Reg × df Reg = 5.973,38 × 1.</li>
-<li><b>B</b> = SS Res ÷ df Res = 8.148,2 ÷ 8 = <b>1.018,525</b>.</li>
-<li>Cek: F = 5.973,38 ÷ 1.018,525 = 5,864 ✓. Jawaban: <b>5.973,38 dan 1.018,525</b>.</li>
+<li><b>A</b> = SS Total − SS Res = 14.121,58 − 8.148,20 = <b>5.973,38</b>. Bisa juga dari MS Reg × df Reg = 5.973,38 × 1.</li>
+<li><b>B</b> = SS Res ÷ df Res = 8.148,20 ÷ 8 = <b>1.018,525</b>.</li>
+<li>Cek: F = 5.973,38 ÷ 1.018,525 = 5,865 ✓. Jawaban: <b>5.973,38 dan 1.018,525</b>.</li>
 </ol>
-<div class="box tip"><b>Tips Cepat</b><p>df Reg = 1 berarti regresi sederhana dan n = df Total + 1 = 10. Tabel ini sebenarnya data "Hari ke-" vs "Jumlah Customer" dari soal yang sama: R<sup>2</sup> = 5.973,4 ÷ 14.121,6 = 0,423 (42,3%). Arsip soal sering saling terhubung seperti ini, jadi angka di satu soal bisa dipakai mengecek soal lain.</p></div>
+<div class="box tip"><b>Tips Cepat</b><p>df Reg = 1 berarti regresi sederhana dan n = df Total + 1 = 10. Tabel ini sebenarnya data "Hari ke-" vs "Jumlah Customer" dari soal yang sama: R<sup>2</sup> = 5.973,38 ÷ 14.121,58 = 0,423 (42,3%). Arsip soal sering saling terhubung seperti ini, jadi angka di satu soal bisa dipakai mengecek soal lain.</p></div>
 
 <h3 id="b3-coef">D. Coefficients: persamaan, uji t, Beta, VIF</h3>
 <div class="spss"><p class="tt">Coefficients<sup>a</sup></p>
@@ -401,13 +523,13 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
 <tr><th>B</th><th>Std. Error</th><th>Beta</th></tr></thead>
 <tbody>
 <tr><td class="rl">(Constant)</td><td class="hl">807.938</td><td>137.836</td><td></td><td>5.862</td><td>.000</td></tr>
-<tr><td class="rl">Service</td><td class="hl">-5.034</td><td>.457</td><td class="hl">-.688</td><td>-11.022</td><td class="hl">.000</td></tr>
-<tr><td class="rl">Product Quality</td><td class="hl">4.860</td><td>1.006</td><td>.335</td><td>4.833</td><td class="hl">.000</td></tr>
-<tr><td class="rl">Reward</td><td class="hl">.328</td><td>.104</td><td>.218</td><td>3.141</td><td class="hl">.004</td></tr>
-<tr><td class="rl">Promosi</td><td class="hl">.011</td><td>.001</td><td>.509</td><td>7.994</td><td class="hl">.000</td></tr></tbody></table>
-<p class="fn">a. Dependent Variable: Customer Loyalty &nbsp;·&nbsp; Sumber: arsip UAS 2021 &amp; 2022.</p></div>
+<tr><td class="rl">Service</td><td class="hl">-5.034</td><td>.457</td><td class="hl">-.688</td><td>-11.015</td><td class="hl">.000</td></tr>
+<tr><td class="rl">Product Quality</td><td class="hl">4.860</td><td>1.006</td><td>.335</td><td>4.831</td><td class="hl">.000</td></tr>
+<tr><td class="rl">Reward</td><td class="hl">.328</td><td>.104</td><td>.218</td><td>3.154</td><td class="hl">.004</td></tr>
+<tr><td class="rl">Promosi</td><td class="hl">.016</td><td>.002</td><td>.509</td><td>8.000</td><td class="hl">.000</td></tr></tbody></table>
+<p class="fn">a. Dependent Variable: Customer Loyalty &nbsp;·&nbsp; Diadaptasi dari arsip UAS 2021 &amp; 2022 (nilai t disesuaikan agar t = B ÷ SE).</p></div>
 <ol class="step">
-<li><b>Susun persamaan dari kolom B</b> (bukan Beta): <span class="m">Ŷ = 807,938 − 5,034X<sub>1</sub> + 4,860X<sub>2</sub> + 0,328X<sub>3</sub> + 0,011X<sub>4</sub></span></li>
+<li><b>Susun persamaan dari kolom B</b> (bukan Beta): <span class="m">Ŷ = 807,938 − 5,034X<sub>1</sub> + 4,860X<sub>2</sub> + 0,328X<sub>3</sub> + 0,016X<sub>4</sub></span></li>
 <li><b>Tanda B</b>: positif berarti searah (X naik, Y naik), negatif berarti berlawanan. Contoh: Service naik 1 satuan, Customer Loyalty turun 5,034 (variabel lain tetap).</li>
 <li><b>Uji t (parsial)</b>: Sig. &lt; 0,05 (atau |t hitung| &gt; t tabel, df = n − k − 1) berarti variabel itu berpengaruh signifikan secara <b>individual</b>. Di sini <b>semua</b> variabel signifikan.</li>
 <li><b>Beta</b> dipakai membandingkan variabel mana yang paling dominan karena satuannya sudah distandarkan. Ambil |Beta| terbesar: <b>Service (|−0,688|)</b>.</li>
@@ -419,11 +541,11 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
 <table><thead><tr><th rowspan="2">Model</th><th colspan="2">Unstandardized Coefficients</th><th>Standardized</th><th rowspan="2">t</th><th rowspan="2">Sig.</th><th colspan="2">Collinearity Statistics</th></tr>
 <tr><th>B</th><th>Std. Error</th><th>Beta</th><th>Tolerance</th><th>VIF</th></tr></thead>
 <tbody>
-<tr><td class="rl">(Constant)</td><td>37.232</td><td>3.718</td><td></td><td>10.015</td><td>.000</td><td></td><td></td></tr>
-<tr><td class="rl">X1</td><td>.005</td><td>.005</td><td>.420</td><td>1.024</td><td>.319</td><td>.019</td><td class="hl">52.701</td></tr>
-<tr><td class="rl">X2</td><td>-.611</td><td>.163</td><td>-.922</td><td>-3.753</td><td class="hl">.001</td><td>.053</td><td class="hl">18.901</td></tr>
-<tr><td class="rl">X3</td><td>.198</td><td>.064</td><td>.948</td><td>3.114</td><td class="hl">.006</td><td>.034</td><td class="hl">29.051</td></tr>
-<tr><td class="rl">X4</td><td>.070</td><td>.051</td><td>.485</td><td>1.363</td><td>.190</td><td>.025</td><td class="hl">39.761</td></tr></tbody></table>
+<tr><td class="rl">(Constant)</td><td>37.232</td><td>3.718</td><td></td><td>10.014</td><td>.000</td><td></td><td></td></tr>
+<tr><td class="rl">X1</td><td>.005</td><td>.005</td><td>.420</td><td>1.000</td><td>.331</td><td>.019</td><td class="hl">52.701</td></tr>
+<tr><td class="rl">X2</td><td>-.611</td><td>.163</td><td>-.922</td><td>-3.748</td><td class="hl">.001</td><td>.053</td><td class="hl">18.901</td></tr>
+<tr><td class="rl">X3</td><td>.198</td><td>.064</td><td>.948</td><td>3.094</td><td class="hl">.006</td><td>.034</td><td class="hl">29.051</td></tr>
+<tr><td class="rl">X4</td><td>.070</td><td>.051</td><td>.485</td><td>1.373</td><td>.187</td><td>.025</td><td class="hl">39.761</td></tr></tbody></table>
 <p class="fn">a. Dependent Variable: Y &nbsp;·&nbsp; Sumber: slide Uji Multikolinieritas.</p></div>
 <ul class="read">
 <li>Persamaan: <span class="m">Ŷ = 37,232 + 0,005X<sub>1</sub> − 0,611X<sub>2</sub> + 0,198X<sub>3</sub> + 0,070X<sub>4</sub></span></li>
@@ -437,17 +559,17 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
 <tr><th>B</th><th>Std. Error</th><th>Beta</th><th>Tolerance</th><th>VIF</th></tr></thead>
 <tbody>
 <tr><td class="rl">(Constant)</td><td>-1.507</td><td>1.590</td><td></td><td>-.948</td><td>.356</td><td></td><td></td></tr>
-<tr><td class="rl">X1</td><td>-.002</td><td>.002</td><td>-1.097</td><td>-.737</td><td class="hl">.471</td><td>.019</td><td>52.701</td></tr>
-<tr><td class="rl">X2</td><td>.068</td><td>.070</td><td>.866</td><td>.971</td><td class="hl">.344</td><td>.053</td><td>18.901</td></tr>
-<tr><td class="rl">X3</td><td>-.001</td><td>.027</td><td>-.060</td><td>-.055</td><td class="hl">.957</td><td>.034</td><td>29.051</td></tr>
-<tr><td class="rl">X4</td><td>.012</td><td>.022</td><td>.713</td><td>.552</td><td class="hl">.588</td><td>.025</td><td>39.761</td></tr></tbody></table>
+<tr><td class="rl">X1</td><td>-.002</td><td>.003</td><td>-.412</td><td>-.667</td><td class="hl">.513</td><td>.019</td><td>52.701</td></tr>
+<tr><td class="rl">X2</td><td>.068</td><td>.070</td><td>.366</td><td>.971</td><td class="hl">.344</td><td>.053</td><td>18.901</td></tr>
+<tr><td class="rl">X3</td><td>-.001</td><td>.027</td><td>-.021</td><td>-.037</td><td class="hl">.971</td><td>.034</td><td>29.051</td></tr>
+<tr><td class="rl">X4</td><td>.012</td><td>.022</td><td>.297</td><td>.545</td><td class="hl">.592</td><td>.025</td><td>39.761</td></tr></tbody></table>
 <p class="fn warn">a. Dependent Variable: abresid</p></div>
 <div class="box trap"><b>Awas Jebakan Ujian! Selalu baca catatan kaki "Dependent Variable"</b>
 <p>Dua tabel Coefficients bisa terlihat sama persis. Bedanya ada di catatan kaki:</p>
 <ul><li><b>Dependent Variable: Y</b> (atau nama variabel seperti Customer Loyalty) → regresi biasa. Sig. &lt; 0,05 = X berpengaruh (bagus).</li>
 <li><b>Dependent Variable: abresid</b> → <b>Uji Glejser</b>. Sig. &gt; 0,05 = bebas heteroskedastisitas (bagus).</li></ul>
 <p>Pada tabel di atas, semua Sig. &gt; 0,05, jadi <b>tidak terjadi heteroskedastisitas</b>. Jangan disimpulkan "tidak ada variabel yang berpengaruh terhadap Y".</p></div>
-<p class="say">"Berdasarkan Uji Glejser, nilai Sig. seluruh variabel bebas (0,471; 0,344; 0,957; 0,588) lebih besar dari 0,05, sehingga model regresi bebas dari masalah heteroskedastisitas."</p>
+<p class="say">"Berdasarkan Uji Glejser, nilai Sig. seluruh variabel bebas (0,513; 0,344; 0,971; 0,592) lebih besar dari 0,05, sehingga model regresi bebas dari masalah heteroskedastisitas."</p>
 <div class="mc" data-bab="3"></div>
 </section>
 
@@ -456,6 +578,20 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
 <span class="tag">Bab 4 · Kisi-kisi soal 16–20</span>
 <h2>Faktorial, permutasi, dan kombinasi</h2>
 <p class="lead">Kuncinya satu pertanyaan: <b>apakah urutan/posisi penting?</b> Kalau AB ≠ BA, pakai permutasi. Kalau AB = BA, pakai kombinasi.</p>
+
+<div class="nol"><p class="nolh">Mulai dari nol: metode "kotak kosong" (slot)</p>
+<p>Hampir semua soal menghitung susunan bisa dikerjakan tanpa hafal rumus, cukup dengan <b>menggambar kotak</b>.</p>
+<ol class="step"><li><b>Gambar kotak</b> sebanyak posisi yang mau diisi. Contoh ketua–sekretaris–bendahara: <span class="slot">□ □ □</span>.</li>
+<li><b>Isi kotak pertama</b> dengan banyaknya pilihan. Dari 5 calon → 5.</li>
+<li><b>Kotak berikutnya berkurang satu</b> karena orangnya sudah dipakai → 4, lalu 3.</li>
+<li><b>Kalikan semua kotak:</b> 5 × 4 × 3 = <b>60</b>. Ini sama dengan <sub>5</sub>P<sub>3</sub>.</li>
+<li><b>Kalau urutan TIDAK penting</b> (tim tanpa jabatan), bagi lagi dengan banyaknya cara menyusun orang yang terpilih: 60 ÷ 3! = 60 ÷ 6 = <b>10</b>. Ini sama dengan <sub>5</sub>C<sub>3</sub>.</li></ol>
+<p>Jadi hubungannya: <b>kombinasi = permutasi ÷ r!</b>. Kombinasi selalu lebih kecil karena susunan yang sama orangnya dianggap satu.</p>
+<h4>Diagram keputusan 3 pertanyaan</h4>
+<ol class="step"><li><b>Duduk melingkar?</b> Ya → (n − 1)!.</li><li><b>Ada unsur kembar</b> (huruf sama, bola warna sama)? Ya → n! ÷ (n<sub>1</sub>! n<sub>2</sub>! …).</li><li><b>Urutan/jabatan penting?</b> Ya → permutasi <sub>n</sub>P<sub>r</sub>. Tidak → kombinasi <sub>n</sub>C<sub>r</sub>. Semua objek dipakai dan urutan penting → n!.</li></ol>
+<div class="box tip"><b>Tips Cepat: tes "tukar posisi"</b><p>Ambil dua orang yang terpilih, lalu tukar posisinya. Kalau hasilnya jadi berbeda (Andi ketua, Budi wakil ≠ Budi ketua, Andi wakil) → permutasi. Kalau hasilnya tetap sama (tim Andi–Budi = tim Budi–Andi) → kombinasi.</p></div>
+</div>
+
 
 <div class="box f"><b>Faktorial</b>
 <div class="fm"><i>n</i>! = <i>n</i> × (<i>n</i> − 1) × (<i>n</i> − 2) × … × 2 × 1 &nbsp;&nbsp;·&nbsp;&nbsp; 0! = 1 &nbsp;&nbsp;·&nbsp;&nbsp; 1! = 1</div>
@@ -559,6 +695,50 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
 <h2>Probabilitas: "ATAU", "DAN", bersyarat, dan Teorema Bayes</h2>
 <p class="lead">Terjemahkan kata di soal menjadi operasi: <b>"atau" = jumlahkan</b>, <b>"dan" = kalikan</b>, <b>"jika diketahui / dengan syarat" = bagi</b>.</p>
 
+<div class="nol"><p class="nolh">Mulai dari nol: peluang itu cuma "bagian dari keseluruhan"</p>
+<p class="fm">P(A) = <span class="fr"><span>banyak kejadian yang diinginkan</span><span>banyak semua kemungkinan</span></span></p>
+<p>Contoh: kartu bridge 52 lembar, ada 4 As. Peluang mengambil As = 4/52 = 1/13. Peluang selalu di antara 0 (mustahil) dan 1 (pasti).</p>
+<h4>Penerjemah kata soal → operasi</h4>
+<div class="scroll"><table><thead><tr><th>Kata di soal</th><th>Operasi</th><th>Rumus</th></tr></thead><tbody>
+<tr><td>"atau", "salah satu", "minimal satu dari"</td><td>Tambah</td><td>P(A) + P(B) − P(A∩B)</td></tr>
+<tr><td>"dan", "keduanya", "berturut-turut"</td><td>Kali</td><td>P(A) × P(B), atau P(A) × P(B|A) kalau tanpa pengembalian</td></tr>
+<tr><td>"jika diketahui", "dengan syarat", "ternyata"</td><td>Bagi</td><td>P(A∩B) ÷ P(B)</td></tr>
+<tr><td>"tidak", "bukan"</td><td>Komplemen</td><td>1 − P(A)</td></tr>
+</tbody></table></div>
+<h4>Bayes cara tabel (alternatif diagram pohon)</h4>
+<p>Kalau malas menggambar pohon, pakai tabel 4 kolom. Contoh mesin A/B/C (slide):</p>
+<div class="scroll"><table><thead><tr><th>Sumber</th><th>(1) Peluang awal</th><th>(2) Peluang rusak</th><th>(3) = (1) × (2)</th><th>(4) = (3) ÷ total</th></tr></thead><tbody>
+<tr><td>Mesin A</td><td>0,60</td><td>0,02</td><td>0,012</td><td>0,48</td></tr>
+<tr><td>Mesin B</td><td>0,30</td><td>0,03</td><td>0,009</td><td>0,36</td></tr>
+<tr><td>Mesin C</td><td>0,10</td><td>0,04</td><td>0,004</td><td><b>0,16</b></td></tr>
+<tr><td><b>Total</b></td><td>1,00</td><td></td><td><b>0,025</b></td><td>1,00</td></tr>
+</tbody></table></div>
+<ol class="step"><li>Kolom (1): peluang tiap sumber (persentase produksi).</li><li>Kolom (2): peluang kejadian dari tiap sumber (persentase rusak).</li><li>Kolom (3): kalikan (1) × (2), lalu jumlahkan ke bawah = peluang total.</li><li>Kolom (4): bagi setiap baris kolom (3) dengan total. Inilah jawaban Bayes. Totalnya harus 1.</li></ol>
+</div>
+
+
+<div class="nol"><p class="nolh">Mulai dari nol: Binomial vs Poisson dengan contoh sehari-hari</p>
+<div class="grid2">
+<div class="card"><h4>Binomial = "dari n kali coba, berapa yang berhasil"</h4><p>Contoh: melempar koin 5 kali, berapa peluang keluar gambar tepat 2 kali? Syaratnya:</p><ul><li>Jumlah percobaan <b>tetap</b> (n = 5).</li><li>Hasilnya cuma <b>2</b> (gambar / angka, sukses / gagal).</li><li>Peluang sukses <b>sama</b> setiap kali (p = 0,5).</li><li>Tiap percobaan <b>tidak saling memengaruhi</b>.</li></ul></div>
+<div class="card"><h4>Poisson = "berapa kali kejadian dalam satu interval"</h4><p>Contoh: rata-rata 3 pelanggan komplain per hari, berapa peluang besok tidak ada komplain? Cirinya:</p><ul><li>Tidak ada n yang jelas. Yang ada <b>rata-rata per waktu/tempat</b> (λ).</li><li>Kejadiannya <b>jarang</b>.</li><li>Bisa juga dari Binomial dengan n sangat besar dan p sangat kecil: λ = n × p.</li></ul></div>
+</div>
+<h4>Cara menghitung binomial langkah demi langkah</h4>
+<p>Soal: peluang lulus 0,7. Dari 4 mahasiswa, peluang tepat 3 lulus?</p>
+<ol class="step"><li>Isi parameter: n = 4, x = 3, p = 0,7, q = 1 − 0,7 = 0,3.</li><li>Hitung <sub>4</sub>C<sub>3</sub> = 4! ÷ (1! × 3!) = 4.</li><li>Hitung p<sup>x</sup> = 0,7<sup>3</sup> = 0,343.</li><li>Hitung q<sup>n−x</sup> = 0,3<sup>1</sup> = 0,3.</li><li>Kalikan: 4 × 0,343 × 0,3 = <b>0,4116</b>.</li></ol>
+<h4>Cara menghitung Poisson langkah demi langkah</h4>
+<p>Soal: rata-rata 3 komplain per hari, peluang tepat 2 komplain?</p>
+<ol class="step"><li>λ = 3, x = 2.</li><li>e<sup>−3</sup> = 0,0498 (biasanya diberikan di soal; di kalkulator tekan tombol e<sup>x</sup> lalu masukkan −3).</li><li>λ<sup>x</sup> = 3<sup>2</sup> = 9; x! = 2! = 2.</li><li>P(2) = 0,0498 × 9 ÷ 2 = <b>0,2240</b>.</li></ol>
+<h4>Membaca kata "paling sedikit / paling banyak / kurang dari"</h4>
+<div class="scroll"><table><thead><tr><th>Kata di soal</th><th>Simbol</th><th>Cara hitung</th></tr></thead><tbody>
+<tr><td>tepat 3</td><td>X = 3</td><td>rumus langsung</td></tr>
+<tr><td>paling banyak 3 / tidak lebih dari 3</td><td>X ≤ 3</td><td>P(0) + P(1) + P(2) + P(3)</td></tr>
+<tr><td>kurang dari 3</td><td>X &lt; 3</td><td>P(0) + P(1) + P(2), angka 3 tidak ikut</td></tr>
+<tr><td>paling sedikit 3 / minimal 3</td><td>X ≥ 3</td><td>1 − [P(0) + P(1) + P(2)]</td></tr>
+<tr><td>lebih dari 3</td><td>X &gt; 3</td><td>1 − [P(0) + … + P(3)]</td></tr>
+</tbody></table></div>
+</div>
+
+
 <div class="grid2">
 <div class="card"><h4>Aturan penjumlahan ("ATAU")</h4>
 <p><b>Saling menghilangkan</b> (mutually exclusive): A terjadi berarti B tidak mungkin terjadi.</p><p class="fm">P(A ∪ B) = P(A) + P(B)</p>
@@ -639,6 +819,20 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
 <span class="tag">Bab 7 · Kisi-kisi soal 21–25</span>
 <h2>Menghitung peluang dengan tabel Z (distribusi normal)</h2>
 <p class="lead">Distribusi normal simetris seperti lonceng, puncaknya di μ, dan <b>luas total di bawah kurva = 1</b> (masing-masing sisi 0,5). Kira-kira 68% data ada di μ ± 1σ, 95% di μ ± 2σ, dan 99% di μ ± 3σ.</p>
+
+<div class="nol"><p class="nolh">Mulai dari nol: Z itu "berapa langkah dari rata-rata"</p>
+<p>Misalkan nilai ujian rata-ratanya 70 (μ) dengan simpangan baku 10 (σ). Nilai 90 berada <b>2 langkah σ</b> di atas rata-rata, jadi Z = (90 − 70) ÷ 10 = 2. Nilai 60 berada 1 langkah di bawah, jadi Z = −1. Dengan Z, semua soal normal (tinggi badan, gaji, kolesterol) bisa memakai <b>satu tabel yang sama</b>.</p>
+<h4>Cara membaca tabel Z (contoh: Z = 1,25)</h4>
+<div class="scroll"><table class="ztab"><thead><tr><th>Z</th><th>0,00</th><th>0,01</th><th>0,02</th><th>0,03</th><th>0,04</th><th>0,05</th><th>0,06</th></tr></thead><tbody>
+<tr><td>1,1</td><td>0,3643</td><td>0,3665</td><td>0,3686</td><td>0,3708</td><td>0,3729</td><td>0,3749</td><td>0,3770</td></tr>
+<tr><td><b>1,2</b></td><td>0,3849</td><td>0,3869</td><td>0,3888</td><td>0,3907</td><td>0,3925</td><td class="hz">0,3944</td><td>0,3962</td></tr>
+<tr><td>1,3</td><td>0,4032</td><td>0,4049</td><td>0,4066</td><td>0,4082</td><td>0,4099</td><td>0,4115</td><td>0,4131</td></tr>
+</tbody></table></div>
+<ol class="step"><li>Pecah Z = 1,25 menjadi <b>1,2</b> (baris) + <b>0,05</b> (kolom).</li><li>Cari baris 1,2, geser ke kolom 0,05 → <b>0,3944</b>.</li><li>Ini tabel luas 0→Z (cirinya baris Z = 0,0 berisi 0,0000). Jadi luas dari tengah sampai 1,25 = 0,3944.</li><li>Kalau yang ditanya P(Z &lt; 1,25) → 0,5 + 0,3944 = 0,8944. Kalau P(Z &gt; 1,25) → 0,5 − 0,3944 = 0,1056.</li></ol>
+<h4>Algoritma 4 langkah untuk SEMUA soal normal</h4>
+<ol class="step"><li><b>Ubah X ke Z</b>: Z = (X − μ) ÷ σ, bulatkan 2 desimal.</li><li><b>Sketsa kurva</b> dan arsir daerah yang ditanya ("lebih dari" = kanan, "kurang dari" = kiri, "antara" = tengah).</li><li><b>Baca tabel</b> (cek dulu jenis tabelnya di baris Z = 0).</li><li><b>Pilih pola</b>: ekor → 0,5 − L; melewati tengah → 0,5 + L atau L<sub>1</sub> + L<sub>2</sub>; sesisi → L<sub>2</sub> − L<sub>1</sub>.</li></ol>
+</div>
+
 <div class="box f"><b>Standardisasi</b><div class="fm">Z = <span class="fr"><span>X − μ</span><span>σ</span></span></div><p>Z = berapa simpangan baku X berada dari rata-rata. Z negatif berarti X di bawah rata-rata.</p></div>
 
 <h3>Kenali dulu jenis tabel Z di lembar soal</h3>
@@ -716,8 +910,9 @@ main>section{padding:34px 0 10px;border-bottom:1px solid var(--line)}
 .sbt{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 @media(max-width:600px){.trk{top:92px}.big{font-size:32px}}
 </style><div class="panel" id="drill"><div class="dw2">
-<span class="tag">Bank soal drill · 50 soal sesuai bobot kisi-kisi 2025</span>
-<h2>Drill cepat: klik jawaban, langsung tahu benar/salah</h2>
+<span class="tag">Paket simulasi UAS · 45 soal persis pola kisi-kisi 2025</span>
+<h2>Drill 45 soal: klik jawaban, langsung dapat pembahasan pelan-pelan</h2>
+<p class="keys" style="margin-top:0">No. 1–5 regresi &amp; korelasi · 6–10 asumsi OLS &amp; dummy · 11–15 probabilitas bersyarat &amp; Bayes · 16–20 permutasi &amp; kombinasi · 21–25 Binomial, Poisson, Normal · 26–45 membaca output SPSS</p>
 <div class="dbar">
  <select id="fBab" aria-label="Filter bab"></select>
  <label class="sw"><input type="checkbox" id="fShuf"> Acak soal &amp; opsi</label>
@@ -801,19 +996,19 @@ const T={
   R('Regression','287946.616','4','71986.654','58.858','.000<sup>a</sup>')+R('Residual','30576.184','25','1223.047','','')+R('Total','318522.800','29','','',''),
   'a. Predictors: (Constant), Promosi, Service, Reward, Product Quality · b. Dependent Variable: Customer Loyalty'),
  clCoef:SP('Coefficients<sup>a</sup>',H('Model','B','Std. Error','Beta','t','Sig.'),
-  R('(Constant)','807.938','137.836','','5.862','.000')+R('Service','-5.034','.457','-.688','-11.022','.000')+R('Product Quality','4.860','1.006','.335','4.833','.000')+R('Reward','.328','.104','.218','3.141','.004')+R('Promosi','.011','.001','.509','7.994','.000'),
-  'a. Dependent Variable: Customer Loyalty (arsip UAS 2021–2022). B dan Std. Error = Unstandardized; Beta = Standardized.'),
+  R('(Constant)','807.938','137.836','','5.862','.000')+R('Service','-5.034','.457','-.688','-11.015','.000')+R('Product Quality','4.860','1.006','.335','4.831','.000')+R('Reward','.328','.104','.218','3.154','.004')+R('Promosi','.016','.002','.509','8.000','.000'),
+  'a. Dependent Variable: Customer Loyalty. B dan Std. Error = Unstandardized; Beta = Standardized. Diadaptasi dari arsip UAS (t = B ÷ SE).'),
  ayamCoef:SP('Coefficients<sup>a</sup>',H('Model','B','Std. Error','Beta','t','Sig.','Tolerance','VIF'),
-  R('(Constant)','37.232','3.718','','10.015','.000','','')+R('X1','.005','.005','.420','1.024','.319','.019','52.701')+R('X2','-.611','.163','-.922','-3.753','.001','.053','18.901')+R('X3','.198','.064','.948','3.114','.006','.034','29.051')+R('X4','.070','.051','.485','1.363','.190','.025','39.761'),
+  R('(Constant)','37.232','3.718','','10.014','.000','','')+R('X1','.005','.005','.420','1.000','.331','.019','52.701')+R('X2','-.611','.163','-.922','-3.748','.001','.053','18.901')+R('X3','.198','.064','.948','3.094','.006','.034','29.051')+R('X4','.070','.051','.485','1.373','.187','.025','39.761'),
   'a. Dependent Variable: Y (konsumsi ayam per kapita)'),
  glej:SP('Coefficients<sup>a</sup>',H('Model','B','Std. Error','Beta','t','Sig.'),
-  R('(Constant)','-1.507','1.590','','-.948','.356')+R('X1','-.002','.002','-1.097','-.737','.471')+R('X2','.068','.070','.866','.971','.344')+R('X3','-.001','.027','-.060','-.055','.957')+R('X4','.012','.022','.713','.552','.588'),
+  R('(Constant)','-1.507','1.590','','-.948','.356')+R('X1','-.002','.003','-.412','-.667','.513')+R('X2','.068','.070','.366','.971','.344')+R('X3','-.001','.027','-.021','-.037','.971')+R('X4','.012','.022','.297','.545','.592'),
   'a. Dependent Variable: abresid',true),
  glej2:SP('Coefficients<sup>a</sup>',H('Model','B','Std. Error','t','Sig.'),
-  R('(Constant)','1.240','.802','1.546','.137')+R('X1','.004','.006','.737','.471')+R('X2','.091','.036','2.512','.021')+R('X3','-.001','.027','-.055','.957'),
+  R('(Constant)','1.240','.802','1.546','.134')+R('X1','.005','.007','.714','.481')+R('X2','.091','.036','2.528','.018')+R('X3','-.002','.036','-.056','.956'),
   'a. Dependent Variable: abresid',true),
  anova22:SP('Tabel ANOVA',H('Sumber Variasi','df','SS','MS','F','Significance F'),
-  R('Regression','1','<b>A</b>','5.973,38','5,864','0,04173')+R('Residual','8','8.148,2','<b>B</b>','…','…')+R('Total','9','14.121,6','…','…','…'),'Arsip UAS 2021 &amp; 2022'),
+  R('Regression','1','<b>A</b>','5.973,38','5,865','0,04174')+R('Residual','8','8.148,20','<b>B</b>','…','…')+R('Total','9','14.121,58','…','…','…'),'Arsip UAS 2021 &amp; 2022'),
  anovaPQR:SP('ANOVA',H('Model','Sum of Squares','df','Mean Square','F'),
   R('Regression','<b>P</b>','3','<b>Q</b>','<b>R</b>')+R('Residual','520.000','26','…','')+R('Total','2020.000','29','','')),
  pohon:'<div class="spss"><p class="tt">Data pohon (arsip UAS 2022)</p><table><thead>'+H('Tinggi (cm)','35','45','27','33','50','35','45','52')+'</thead><tbody>'+R('Diameter (cm)','8','9','7','6','13','7','11','12')+'</tbody></table><p class="fn">n = 8 · ∑T = 322 · ∑D = 73 · ∑TD = 3.086 · ∑T² = 13.522 · ∑D² = 713</p></div>',
@@ -821,203 +1016,494 @@ const T={
 };
 const DW='<p class="fn" style="margin:6px 0">Tabel DW (α = 5%, n = 23, k = 4): dL = 0,9864 · dU = 1,7855</p>';
 
-/* ===== BANK SOAL DRILL: 50 soal (Bab1 6 · Bab2 8 · Bab3 18 · Bab4 5 · Bab5 5 · Bab6 4 · Bab7 4) ===== */
+
+/* ===== Pembahasan bergaya "pelan-pelan dari nol" ===== */
+const X=(steps,wrong,ingat)=>'<div class="ex"><p class="exh">Pembahasan pelan-pelan</p><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'+
+ (wrong&&wrong.length?'<p class="exh">Kenapa pilihan lain salah?</p><ul>'+wrong.map(w=>'<li>'+w+'</li>').join('')+'</ul>':'')+
+ (ingat?'<p class="ing"><b>Ingat ini:</b> '+ingat+'</p>':'')+'</div>';
+
+const SEC={1:'Regresi & korelasi',2:'Asumsi OLS & dummy',3:'Probabilitas bersyarat & Bayes',4:'Permutasi & kombinasi',5:'Binomial, Poisson, Normal',6:'Membaca output SPSS'};
+const SECNO={1:'No. 1–5',2:'No. 6–10',3:'No. 11–15',4:'No. 16–20',5:'No. 21–25',6:'No. 26–45'};
+
+/* ===== PAKET 45 SOAL — urutan & porsi persis kisi-kisi UAS 2025 ===== */
 const QUESTIONS=[
-/* ---------- BAB 1 ---------- */
-{id:'b1-1',bab:1,q:'Berikut adalah asumsi regresi OLS, <b>KECUALI</b> …',
- o:['Model regresi linear dalam parameter','Rata-rata disturbance term sama dengan 0, E(U|X) = 0','Varians setiap error term konstan','Variabel bebas berkorelasi dengan disturbance term (error)'],a:3,
- e:'OLS mensyaratkan X <b>tidak</b> berkorelasi dengan error. Tiga opsi lain (linear dalam parameter, rata-rata error nol, varians konstan) adalah asumsi yang benar, jadi bukan jawaban soal "KECUALI".'},
-{id:'b1-2',bab:1,q:T.pohon+'Tentukan hubungan antara tinggi pohon dan diameter batang.',
+/* ---------- No. 1–5 · Regresi & korelasi ---------- */
+{id:'u1',s:1,q:T.pohon+'Tentukan hubungan antara tinggi pohon dan diameter batang.',
  o:['Positif lemah','Negatif kuat','Negatif lemah','Positif kuat'],a:3,
- e:'r = (8·3.086 − 322·73) / √[(8·13.522 − 322<sup>2</sup>)(8·713 − 73<sup>2</sup>)] = 1.182 / √(4.492 × 375) = 1.182 / 1.297,9 = <b>0,911</b>. Tanda positif dan |r| &gt; 0,7 → positif kuat (0,911 bahkan masuk "sangat kuat", tetapi "positif kuat" adalah opsi terdekat). Opsi negatif salah karena tanda r positif; "lemah" salah karena r jauh di atas 0,5.'},
-{id:'b1-3',bab:1,q:T.pohon+'Tentukan perkiraan <b>diameter</b> batang jika tinggi pohon 55.',
+ e:X(['<b>Pahami dulu yang ditanya.</b> Kata "hubungan" artinya kita disuruh mencari <b>koefisien korelasi (r)</b>. Nilai r memberi tahu dua hal: <i>arah</i> (tanda + atau −) dan <i>kekuatan</i> (besar angkanya, dari 0 sampai 1).',
+  '<b>Siapkan bahan hitungan.</b> Jumlah-jumlahnya sudah ada di bawah tabel: n = 8 (ada 8 pohon), ∑T = 322, ∑D = 73, ∑TD = 3.086, ∑T² = 13.522, ∑D² = 713. (∑TD artinya tiap tinggi dikali diameternya lalu dijumlah: 35×8 + 45×9 + … + 52×12 = 3.086.)',
+  '<b>Hitung bagian atas rumus (pembilang):</b> n·∑XY − ∑X·∑Y = 8 × 3.086 − 322 × 73 = 24.688 − 23.506 = <b>1.182</b>.',
+  '<b>Hitung dua bagian di bawah akar:</b> bagian X = n·∑X² − (∑X)² = 8 × 13.522 − 322² = 108.176 − 103.684 = <b>4.492</b>. Bagian Y = n·∑Y² − (∑Y)² = 8 × 713 − 73² = 5.704 − 5.329 = <b>375</b>.',
+  '<b>Kalikan lalu akarkan:</b> 4.492 × 375 = 1.684.500 → √1.684.500 ≈ <b>1.297,9</b>.',
+  '<b>Bagi:</b> r = 1.182 ÷ 1.297,9 ≈ <b>0,911</b>.',
+  '<b>Terjemahkan ke kata-kata.</b> Tandanya positif → searah (pohon makin tinggi, batangnya makin tebal). Angkanya 0,911 → masuk rentang kuat/sangat kuat. Opsi yang cocok: <b>positif kuat</b>.'],
+ ['<b>Negatif kuat / negatif lemah:</b> hasil r kita tidak ada tanda minusnya, jadi arahnya positif, bukan negatif.','<b>Positif lemah:</b> "lemah" itu kalau r sekitar 0,3–0,5. Angka 0,911 jauh di atas itu.'],
+ 'Tanda r = arah (+ searah, − berlawanan). Besar angka r = kekuatan (makin dekat ke 1, makin kuat).')},
+
+{id:'u2',s:1,q:T.pohon+'Tentukan perkiraan <b>diameter</b> batang jika tinggi pohon 55.',
  o:['13,27 cm','12,74 cm','11,69 cm','13,01 cm'],a:3,
- e:'Yang diprediksi diameter, jadi Y = diameter dan X = tinggi. b = 1.182/4.492 = <b>0,263</b>; a = (73 − 0,263·322)/8 = <b>−1,466</b>. Diameter = −1,466 + 0,263·55 = <b>13,01 cm</b>. Angka lain muncul karena salah menentukan Y (memakai Tinggi = 11,488 + 3,152·Diameter) atau salah membulatkan b.'},
-{id:'b1-4',bab:1,q:'Penelitian dengan <b>3 variabel bebas</b> menghasilkan koefisien determinasi 0,40 (40%). Apa artinya?',
+ e:X(['<b>Tentukan mana Y dan mana X.</b> Y adalah yang mau ditebak atau diprediksi. Soal bertanya "perkiraan <b>diameter</b>", jadi Y = diameter dan X = tinggi. (Jangan ikut label "Tinggi (Y)" di tabel soal aslinya, karena itu jebakan.)',
+  '<b>Hitung kemiringan garis b</b> dengan rumus b = (n·∑XY − ∑X·∑Y) ÷ (n·∑X² − (∑X)²). Pembilangnya 1.182 (sama seperti hitungan korelasi). Penyebutnya 8 × 13.522 − 322² = 4.492. Jadi b = 1.182 ÷ 4.492 = <b>0,263</b>.',
+  '<b>Hitung rata-rata X dan Y:</b> rata-rata tinggi = 322 ÷ 8 = 40,25; rata-rata diameter = 73 ÷ 8 = 9,125.',
+  '<b>Hitung konstanta a</b> = rata-rata Y − b × rata-rata X = 9,125 − 0,263 × 40,25 = 9,125 − 10,59 = <b>−1,466</b>.',
+  '<b>Tulis persamaannya:</b> Diameter = −1,466 + 0,263 × Tinggi.',
+  '<b>Masukkan tinggi 55:</b> 0,263 × 55 = 14,47, lalu −1,466 + 14,47 = <b>13,01 cm</b>.'],
+ ['Angka 13,27 / 12,74 / 11,69 muncul kalau Y dan X tertukar (memakai Tinggi = 11,488 + 3,152 × Diameter) atau kalau b dibulatkan terlalu kasar di tengah jalan.'],
+ 'Langkah regresi selalu: tentukan Y → hitung b → hitung a → tulis ŷ = a + bX → masukkan angka X.')},
+
+{id:'u3',s:1,q:'Penelitian dengan <b>3 variabel bebas</b> menghasilkan koefisien determinasi 0,40 (40%). Apa artinya?',
  o:['Y sebesar 40% dijelaskan hubungan linear antara <b>dua</b> variabel bebas dan Y (Y = a + b<sub>1</sub>X<sub>1</sub> + b<sub>2</sub>X<sub>2</sub>), sisanya 60% faktor lain yang tidak termasuk dalam analisis',
     'Y sebesar <b>60%</b> dijelaskan tiga variabel bebas (Y = a + b<sub>1</sub>X<sub>1</sub> + b<sub>2</sub>X<sub>2</sub> + b<sub>3</sub>X<sub>3</sub>), sisanya 40% faktor lain yang tidak termasuk dalam analisis',
     'Y sebesar 40% dijelaskan tiga variabel bebas (Y = a + b<sub>1</sub>X<sub>1</sub> + b<sub>2</sub>X<sub>2</sub> + b<sub>3</sub>X<sub>3</sub>), sisanya 60% faktor lain yang <b>tidak termasuk</b> dalam analisis',
     'Y sebesar 40% dijelaskan tiga variabel bebas (Y = a + b<sub>1</sub>X<sub>1</sub> + b<sub>2</sub>X<sub>2</sub> + b<sub>3</sub>X<sub>3</sub>), sisanya 60% faktor lain yang <b>termasuk</b> dalam analisis'],a:2,
- e:'Cek tiga hal: persentase (40% dijelaskan, 60% sisa), jumlah X (tiga), dan sisanya "<b>tidak termasuk</b>" dalam analisis. Pengecohnya: salah jumlah variabel (dua), persentase dibalik (60/40), atau menyebut sisa faktor "termasuk".'},
-{id:'b1-5',bab:1,q:'Hasil regresi: Penjualan (juta) = 12,5 + 0,8·Iklan − 2,4·D, dengan D = 1 untuk toko di luar mal dan D = 0 untuk toko di dalam mal. Interpretasi koefisien −2,4 adalah …',
- o:['Setiap kenaikan iklan 1 juta menurunkan penjualan 2,4 juta','Dengan biaya iklan sama, rata-rata penjualan toko di luar mal 2,4 juta lebih rendah dibanding toko di dalam mal','Toko di dalam mal rata-rata menjual 2,4 juta lebih rendah dibanding toko di luar mal','Penjualan minimum setiap toko adalah 2,4 juta'],a:1,
- e:'Koefisien dummy = selisih rata-rata Y antara kelompok D = 1 (luar mal) dan kelompok pembanding D = 0 (dalam mal), dengan X lain tetap. "Kenaikan iklan" tertukar dengan koefisien iklan (0,8); "toko dalam mal lebih rendah" membalik arah kelompok; "penjualan minimum" tidak punya dasar.'},
-{id:'b1-6',bab:1,q:T.cust+'Persamaan regresinya Jumlah Customer = 140,4 + 8,509·Hari. Berapa perkiraan jumlah customer pada hari ke-50?',
+ e:X(['<b>Apa itu koefisien determinasi (R²)?</b> Angka yang menunjukkan berapa persen naik-turunnya Y bisa dijelaskan oleh variabel X di dalam model.',
+  '<b>Cek persentase.</b> R² = 0,40 = 40%. Artinya 40% dijelaskan model, dan sisanya 100% − 40% = <b>60%</b> dijelaskan hal lain.',
+  '<b>Cek jumlah variabel.</b> Soal bilang 3 variabel bebas, jadi persamaannya harus punya X<sub>1</sub>, X<sub>2</sub>, X<sub>3</sub>.',
+  '<b>Cek kata kunci sisa.</b> Yang 60% itu faktor yang <b>tidak termasuk</b> (di luar) penelitian. Kalau faktornya ada di dalam penelitian, harusnya sudah ikut dihitung di 40%.',
+  'Satu-satunya opsi yang lolos ketiga cek: 40% dijelaskan, tiga variabel, sisa 60% tidak termasuk.'],
+ ['Opsi "dua variabel bebas": jumlah variabelnya salah.','Opsi "60% dijelaskan": persentasenya terbalik.','Opsi "faktor yang termasuk dalam analisis": kalimatnya tidak masuk akal, karena faktor di luar model pasti tidak termasuk analisis.'],
+ 'Soal R² selalu dicek tiga kali: persentase, jumlah X, dan kata "tidak termasuk".')},
+
+{id:'u4',s:1,q:T.cust+'Berapa perkiraan jumlah customer pada <b>hari ke-50</b>?',
  o:['540','558','566','590'],a:2,
- e:'b = (10·10.998 − 55·1.872)/(10·385 − 55<sup>2</sup>) = 7.020/825 = 8,509; a = 187,2 − 8,509·5,5 = 140,4. Ŷ = 140,4 + 8,509·50 = 565,85 ≈ <b>566</b>. Ingat Y = Jumlah Customer (yang diprediksi); persamaan "Hari = 140,4 + 8,509·Customer" adalah pengecoh di arsip.'},
-/* ---------- BAB 2 ---------- */
-{id:'b2-1',bab:2,q:'Output Descriptives residual: Skewness Statistic = 1,120 (Std. Error 0,481); Kurtosis Statistic = −0,850 (Std. Error 0,935). Kesimpulannya …',
- o:['Normal, karena 1,120 dan −0,850 berada di antara −2 dan +2','Tidak normal, karena rasio skewness 2,33 berada di luar −2 s/d +2','Normal, karena rasio kurtosis −0,91 berada di antara −2 s/d +2','Tidak dapat ditentukan tanpa histogram'],a:1,
- e:'Rasio skewness = 1,120/0,481 = <b>2,33</b> (di luar ±2); rasio kurtosis = −0,850/0,935 = −0,91 (aman). Satu rasio gagal sudah cukup untuk menyimpulkan tidak normal. Pengecoh: membaca kolom Statistic langsung, hanya melihat satu rasio, atau bergantung pada histogram (justru dihindari dosen).'},
-{id:'b2-2',bab:2,q:'Model dengan n = 23 dan 4 variabel bebas menghasilkan DW = 1,950.'+DW+'Kesimpulannya …',
- o:['Ada autokorelasi positif','Tidak dapat disimpulkan','Tidak ada autokorelasi','Ada autokorelasi negatif'],a:2,
- e:'4 − dU = 2,2145. Karena dU (1,7855) &lt; 1,950 &lt; 4 − dU (2,2145), DW berada di zona aman, jadi <b>tidak ada autokorelasi</b>. Autokorelasi positif jika DW &lt; 0,9864; ragu-ragu jika 0,9864–1,7855 atau 2,2145–3,0136; autokorelasi negatif jika DW &gt; 3,0136.'},
-{id:'b2-3',bab:2,q:'Partial Correlation (control: Y): X1–X2 korelasi .782, Sig. (2-tailed) .000; X1–X3 korelasi .210, Sig. .214; X2–X3 korelasi .150, Sig. .380. Pernyataan yang tepat adalah …',
- o:['Tidak ada multikolinieritas karena semua korelasi &lt; 10','Semua pasangan mengalami multikolinieritas serius','Multikolinieritas serius hanya terjadi antara X1 dan X2','Multikolinieritas terjadi antara X2 dan X3 karena Sig. paling besar'],a:2,
- e:'Kriteria partial correlation: <b>Sig. (2-tailed) &lt; 0,05</b> berarti multikolinieritas serius, dan hanya X1–X2 (Sig. .000) yang memenuhi. "Korelasi &lt; 10" mencampur kriteria VIF; "Sig. paling besar" membalik arah kriteria.'},
-{id:'b2-4',bab:2,q:'Pada Uji Glejser, variabel yang dijadikan <b>variabel dependen</b> adalah …',
- o:['Y (variabel terikat asli)','Nilai absolut residual (abresid = Abs(RES_1))','Unstandardized residual (RES_1) tanpa diabsolutkan','Variabel bebas dengan VIF terbesar'],a:1,
- e:'Glejser meregresikan |e| terhadap semua X: <i>Transform → Compute Variable</i>, target <b>abresid</b> = Abs(RES_1), lalu abresid dimasukkan ke kotak Dependent. RES_1 tanpa absolut dipakai untuk uji normalitas, bukan Glejser.'},
-{id:'b2-5',bab:2,q:'Model regresi berganda disebut baik jika memenuhi kriteria BLUE, yaitu …',
+ e:X(['<b>Tentukan Y dan X.</b> Yang mau ditebak adalah jumlah customer, jadi Y = Customer dan X = Hari.',
+  '<b>Hitung b:</b> pembilang = n·∑XY − ∑X·∑Y = 10 × 10.998 − 55 × 1.872 = 109.980 − 102.960 = 7.020. Penyebut = n·∑X² − (∑X)² = 10 × 385 − 55² = 3.850 − 3.025 = 825. Jadi b = 7.020 ÷ 825 = <b>8,509</b>.',
+  '<b>Hitung rata-rata:</b> rata-rata X = 55 ÷ 10 = 5,5; rata-rata Y = 1.872 ÷ 10 = 187,2.',
+  '<b>Hitung a</b> = 187,2 − 8,509 × 5,5 = 187,2 − 46,8 = <b>140,4</b>.',
+  '<b>Persamaan:</b> Customer = 140,4 + 8,509 × Hari. Artinya tiap hari bertambah, customer naik sekitar 8,5 orang.',
+  '<b>Masukkan hari ke-50:</b> 8,509 × 50 = 425,45, lalu 140,4 + 425,45 = 565,85 ≈ <b>566</b>.'],
+ ['540, 558, dan 590 tidak keluar dari persamaan yang benar. Biasanya muncul kalau b atau a dibulatkan terlalu kasar, atau X dan Y tertukar.'],
+ 'Untuk memprediksi, cukup masukkan nilai X ke ŷ = a + bX. Jangan lupa a ikut dijumlahkan.')},
+
+{id:'u5',s:1,q:'Data 7 bulan pengunjung toko (X, ribu orang) dan pendapatan (Y, juta Rp): ∑X = 98, ∑Y = 126, ∑XY = 1.893, ∑X² = 1.490. Koefisien regresi <b>b</b> adalah …',
+ o:['1,09','0,92','2,74','1,27'],a:0,
+ e:X(['<b>b itu apa?</b> b adalah kemiringan garis, yaitu berapa Y naik kalau X naik 1 satuan.',
+  '<b>Tulis rumusnya:</b> b = (n·∑XY − ∑X·∑Y) ÷ (n·∑X² − (∑X)²), dengan n = 7.',
+  '<b>Pembilang:</b> 7 × 1.893 − 98 × 126 = 13.251 − 12.348 = <b>903</b>.',
+  '<b>Penyebut:</b> 7 × 1.490 − 98² = 10.430 − 9.604 = <b>826</b>.',
+  '<b>Bagi:</b> 903 ÷ 826 = <b>1,09</b>. Artinya tiap tambahan 1 ribu pengunjung menaikkan pendapatan sekitar Rp1,09 juta.'],
+ ['<b>0,92</b> = 826 ÷ 903 (pembagiannya terbalik).','<b>2,74</b> itu nilai a (konstanta), bukan b. Cara dapatnya: 126/7 − 1,09 × 98/7 = 18 − 15,26.','<b>1,27</b> = ∑XY ÷ ∑X² (jalan pintas yang salah, tidak memakai rumus lengkap).'],
+ 'Hitung b dulu, baru a. Rumus a memakai b.')},
+
+/* ---------- No. 6–10 · Asumsi OLS & dummy ---------- */
+{id:'u6',s:2,q:'Berikut adalah asumsi regresi OLS, <b>KECUALI</b> …',
+ o:['Model regresi linear dalam parameter','Rata-rata disturbance term sama dengan 0, E(U|X) = 0','Varians setiap error term konstan','Variabel bebas berkorelasi dengan disturbance term (error)'],a:3,
+ e:X(['<b>OLS itu apa?</b> OLS (Ordinary Least Squares) adalah cara menghitung garis regresi yang paling pas. Supaya hasilnya bisa dipercaya, ada syarat-syarat (asumsi) yang harus dipenuhi.',
+  '<b>Disturbance term / error itu apa?</b> Selisih antara Y asli dan Y tebakan garis. Error mewakili hal-hal acak yang tidak masuk model.',
+  '<b>Daftar asumsi yang benar:</b> model linear dalam parameter ✓, rata-rata error = 0 ✓, varians error konstan (homoskedastis) ✓, tidak ada autokorelasi ✓, X <b>tidak</b> berkorelasi dengan error ✓.',
+  '<b>Cari yang melanggar.</b> Opsi "variabel bebas <b>berkorelasi</b> dengan error" kebalikan dari asumsi yang benar. Kata "KECUALI" berarti kita cari pernyataan yang <b>bukan</b> asumsi, jadi inilah jawabannya.'],
+ ['Tiga opsi lainnya memang asumsi OLS yang benar, jadi tidak dipilih di soal "KECUALI".'],
+ 'Di soal "KECUALI", cari pernyataan yang salah atau melanggar aturan.')},
+
+{id:'u7',s:2,q:'Model regresi berganda disebut baik jika memenuhi kriteria BLUE, yaitu …',
  o:['Best Linear Unbiased Estimator','Best Linear Unique Estimation','Basic Linear Unbiased Error','Best Least Unbiased Estimator'],a:0,
- e:'BLUE = <b>Best Linear Unbiased Estimator</b>, dan kriteria ini tercapai bila asumsi klasik terpenuhi (normalitas, autokorelasi, multikolinieritas, heteroskedastisitas, linieritas). Tiga opsi lain hanya plesetan istilah.'},
-{id:'b2-6',bab:2,q:'Output Collinearity Statistics: VIF X1 = 3,214; X2 = 12,407; X3 = 8,906. Kesimpulannya …',
- o:['Semua variabel bebas dari multikolinieritas karena VIF &gt; 0,05','Hanya X2 yang terindikasi multikolinieritas','X1 terindikasi multikolinieritas karena VIF terkecil','X2 dan X3 terindikasi multikolinieritas karena VIF &gt; 5'],a:1,
- e:'Batas versi dosen: <b>VIF &gt; 10</b> berarti ada gejala multikolinieritas. Hanya X2 (12,407) yang melewati batas. 0,05 adalah batas Sig., bukan VIF; batas 5 tidak dipakai di materi ini.'},
-{id:'b2-7',bab:2,q:'Model dengan n = 23 dan k = 4 menghasilkan DW = 3,20.'+DW+'Kesimpulannya …',
- o:['Tidak ada autokorelasi karena DW &gt; 2','Ada autokorelasi negatif','Ada autokorelasi positif','Tidak dapat disimpulkan'],a:1,
- e:'4 − dL = 4 − 0,9864 = 3,0136. DW = 3,20 &gt; 3,0136, jadi masuk zona <b>autokorelasi negatif</b>. DW besar menandakan autokorelasi negatif, DW kecil menandakan autokorelasi positif. "DW &gt; 2 aman" salah karena zona aman hanya dU s/d 4 − dU (1,7855–2,2145).'},
-{id:'b2-8',bab:2,q:'Berdasarkan output SPSS, penentuan apakah model regresi linear (layak) atau tidak dilihat dari output …',
- o:['Model Summary','Coefficients','ANOVA','Tidak dapat ditentukan'],a:2,
- e:'Kelayakan/linieritas model dilihat dari <b>ANOVA</b> (Uji F): Sig. &lt; 0,05 berarti model linear/layak. Model Summary memuat R, R², dan DW; Coefficients memuat uji t parsial. Pola soal ini muncul di UAS 2021 dan 2022.'},
-/* ---------- BAB 3 (18) ---------- */
-{id:'b3-1',bab:3,q:T.desc+'Berapa <b>rasio skewness</b> residual?',
- o:['0,105','0,218','−1,071','4,581'],a:1,
- e:'Rasio skewness = Statistic ÷ Std. Error = 0,105 ÷ 0,481 = <b>0,218</b>. Angka 0,105 adalah Statistic mentah; −1,071 adalah rasio kurtosis (−1,002 ÷ 0,935); 4,581 didapat dari pembagian terbalik (0,481 ÷ 0,105).'},
-{id:'b3-2',bab:3,q:T.desc+'Kesimpulan uji normalitas berdasarkan tabel di atas adalah …',
- o:['Tidak normal, karena kurtosis bernilai negatif','Normal, karena rasio skewness (0,218) dan rasio kurtosis (−1,071) berada di antara −2 dan +2','Normal, karena Mean residual = 0','Tidak normal, karena Std. Deviation &gt; 1'],a:1,
- e:'Keputusan memakai <b>kedua rasio</b>, dan keduanya berada di −2…+2, jadi residual normal. Kurtosis negatif tidak otomatis tidak normal. Mean residual selalu ≈ 0 pada OLS sehingga bukan indikator. Std. Deviation tidak dipakai untuk uji ini.'},
-{id:'b3-3',bab:3,q:T.msAyam+'Interpretasi nilai R Square yang tepat adalah …',
- o:['97,1% variasi Y dijelaskan oleh X1–X4','94,3% variasi Y dijelaskan oleh X1–X4, sisanya 5,7% oleh faktor lain di luar model','93,0% variasi Y dijelaskan oleh X1–X4, sisanya 7,0% oleh faktor lain','94,3% variasi X dijelaskan oleh Y'],a:1,
- e:'R Square = .943 → <b>94,3%</b> dijelaskan model, 100 − 94,3 = 5,7% di luar model. 97,1% adalah R (korelasi), bukan R²; 93,0% adalah Adjusted R²; "variasi X dijelaskan Y" membalik arah.'},
-{id:'b3-4',bab:3,q:T.msAyam+DW+'Kesimpulan uji autokorelasi adalah …',
- o:['Tidak ada autokorelasi','Ada autokorelasi positif','Tidak dapat disimpulkan','Ada autokorelasi negatif'],a:2,
- e:'DW = 1,065 berada di antara dL (0,9864) dan dU (1,7855), yaitu zona ragu-ragu, jadi <b>tidak dapat disimpulkan</b>. Ini contoh asli di slide. Autokorelasi positif hanya jika DW &lt; 0,9864.'},
-{id:'b3-5',bab:3,q:T.msAyam+'Untuk membandingkan model regresi berganda dengan <b>jumlah variabel bebas berbeda</b>, kolom yang paling tepat dilihat adalah …',
- o:['R','R Square','Adjusted R Square','Durbin-Watson'],a:2,
- e:'<b>Adjusted R²</b> mengoreksi R² berdasarkan jumlah variabel bebas. R² selalu naik bila X ditambah walaupun X itu tidak berguna. R adalah keeratan hubungan, sedangkan DW untuk autokorelasi.'},
-{id:'b3-6',bab:3,q:T.clAnova+'Kesimpulan uji F berdasarkan tabel ANOVA di atas adalah …',
- o:['Service, Product Quality, Reward, dan Promosi secara simultan berpengaruh signifikan terhadap Customer Loyalty','Hanya Service yang berpengaruh terhadap Customer Loyalty','Model tidak layak karena F &gt; 1','Secara simultan tidak berpengaruh karena Sig. = 0,000'],a:0,
- e:'Sig. 0,000 &lt; 0,05 (F = 58,858) berarti seluruh X secara <b>simultan</b> berpengaruh signifikan dan model layak. Uji F tidak menguji variabel satu per satu (itu uji t). Sig. 0,000 justru berarti signifikan, bukan tidak berpengaruh.'},
-{id:'b3-7',bab:3,q:T.clAnova+'Interpretasi koefisien determinasi yang tepat adalah …',
- o:['Variabel independen berkontribusi 90,4% terhadap variabel dependen, 9,6% lainnya dipengaruhi faktor di luar penelitian','Kontribusi 90,4%, sisanya 5,9% dipengaruhi faktor di dalam penelitian','Kontribusi 95,1%, sisanya 5,9% dipengaruhi faktor di luar penelitian','Kontribusi 9,6%, sisanya 90,4% faktor lain'],a:0,
- e:'R² = SS Regression ÷ SS Total = 287.946,616 ÷ 318.522,800 = <b>0,904</b> → 90,4%, sisanya 9,6%. 95,1% adalah R (√0,904), bukan R². Sisa yang tidak berjumlah 100% atau disebut "di dalam penelitian" adalah pengecoh arsip.'},
-{id:'b3-8',bab:3,q:T.clAnova+'Berdasarkan kolom df, berapa jumlah sampel (n) dan jumlah variabel bebas (k)?',
- o:['n = 29, k = 4','n = 30, k = 4','n = 30, k = 5','n = 25, k = 4'],a:1,
- e:'df Regression = k = <b>4</b>. df Total = n − 1 = 29, jadi <b>n = 30</b>. Cek: df Residual = n − k − 1 = 30 − 4 − 1 = 25 ✓. n = 29 lupa menambah 1; k = 5 ikut menghitung konstanta; 25 adalah df Residual.'},
-{id:'b3-9',bab:3,q:T.anova22+'Tentukan nilai A dan B.',
- o:['5.293,29 dan 1.019,537','5.293,29 dan 1.014,567','5.673,38 dan 1.012,556','5.973,38 dan 1.018,525'],a:3,
- e:'A = SS Total − SS Res = 14.121,6 − 8.148,2 = <b>5.973,4</b> (sama dengan MS Reg × df Reg = 5.973,38 × 1). B = SS Res ÷ df Res = 8.148,2 ÷ 8 = <b>1.018,525</b>. Cek F = 5.973,38 ÷ 1.018,525 = 5,864 ✓.'},
-{id:'b3-10',bab:3,q:T.anovaPQR+'Nilai P, Q, dan R berturut-turut adalah …',
- o:['1.500; 500; 25','2.540; 846,7; 42,3','1.500; 57,7; 2,9','1.500; 500; 0,04'],a:0,
- e:'P = 2.020 − 520 = <b>1.500</b>. Q = 1.500 ÷ 3 = <b>500</b>. MS Res = 520 ÷ 26 = 20, sehingga R = F = 500 ÷ 20 = <b>25</b>. "2.540" menjumlahkan SS; "57,7" membagi dengan df Res; "0,04" membalik pembagian F.'},
-{id:'b3-11',bab:3,q:T.clCoef+'Persamaan regresi yang tepat adalah …',
- o:['Y = 807,938 − 5,034X<sub>1</sub> + 4,860X<sub>2</sub> + 0,328X<sub>3</sub> + 0,011X<sub>4</sub>','Y = 807,938 − 0,688X<sub>1</sub> + 0,335X<sub>2</sub> + 0,218X<sub>3</sub> + 0,509X<sub>4</sub>','Y = 137,836 + 0,457X<sub>1</sub> + 1,006X<sub>2</sub> + 0,104X<sub>3</sub> + 0,001X<sub>4</sub>','Y = 807,938 + 5,034X<sub>1</sub> + 4,860X<sub>2</sub> + 0,328X<sub>3</sub> + 0,011X<sub>4</sub>'],a:0,
- e:'Persamaan disusun dari kolom <b>B (Unstandardized)</b> lengkap dengan tandanya. Memakai Beta, memakai Std. Error, atau menghilangkan tanda minus Service adalah pengecoh. (X<sub>1</sub> = Service, X<sub>2</sub> = Product Quality, X<sub>3</sub> = Reward, X<sub>4</sub> = Promosi.)'},
-{id:'b3-12',bab:3,q:T.clCoef+'Variabel independen manakah yang berpengaruh signifikan terhadap Customer Loyalty (α = 5%)?',
- o:['Seluruh variabel independen','Hanya Product Quality, Reward, dan Promosi','Tidak ada','Hanya Service, karena t terbesar dalam nilai mutlak'],a:0,
- e:'Sig. semua variabel (.000, .000, .004, .000) &lt; 0,05, jadi <b>semuanya signifikan</b> (jawaban arsip UAS 2022). Koefisien negatif (Service) tetap signifikan; tanda hanya menunjukkan arah.'},
-{id:'b3-13',bab:3,q:T.clCoef+'Variabel bebas yang <b>paling dominan</b> memengaruhi Customer Loyalty adalah …',
- o:['Product Quality, karena B positif terbesar (4,860)','Promosi, karena t positif terbesar (7,994)','Service, karena |Beta| terbesar (0,688)','Constant, karena nilainya 807,938'],a:2,
- e:'Dominasi dibandingkan lewat <b>Standardized Coefficients (Beta)</b> dalam nilai mutlak, karena satuan tiap X berbeda. |−0,688| adalah yang terbesar. B tidak bisa dibandingkan antar variabel, dan konstanta bukan variabel bebas.'},
-{id:'b3-14',bab:3,q:T.clCoef+'Interpretasi koefisien Service yang tepat adalah …',
- o:['Jika Service naik 1 satuan, Customer Loyalty naik 5,034 satuan','Jika Service naik 1 satuan, Customer Loyalty turun 5,034 satuan, dengan variabel lain tetap','Jika Service naik 1 satuan, Customer Loyalty turun 0,688 satuan','Service tidak berpengaruh karena koefisiennya negatif'],a:1,
- e:'B = −5,034 berarti hubungan <b>berlawanan arah</b>: setiap kenaikan Service 1 satuan menurunkan Customer Loyalty 5,034 satuan (ceteris paribus). Beta (−0,688) bukan besaran dalam satuan asli. Koefisien negatif tetap signifikan karena Sig. .000.'},
-{id:'b3-15',bab:3,q:T.ayamCoef+'Berdasarkan uji t (α = 5%), variabel yang <b>tidak</b> berpengaruh signifikan terhadap Y adalah …',
- o:['X2 dan X3','X1 dan X4','Semua variabel','X2 saja'],a:1,
- e:'Sig. X1 = .319 dan Sig. X4 = .190, keduanya &gt; 0,05 → <b>tidak signifikan</b>. X2 (.001) dan X3 (.006) signifikan. Jangan tertukar dengan kolom VIF.'},
-{id:'b3-16',bab:3,q:T.ayamCoef+'Kesimpulan uji multikolinieritas dari kolom VIF adalah …',
- o:['Bebas multikolinieritas karena Tolerance &lt; 0,10','Hanya X1 yang mengalami multikolinieritas','Seluruh variabel bebas terindikasi multikolinieritas karena VIF &gt; 10','Tidak dapat disimpulkan tanpa uji partial correlation'],a:2,
- e:'VIF X1–X4 = 52,701; 18,901; 29,051; 39,761, <b>semuanya &gt; 10</b>, jadi ada multikolinieritas. Tolerance &lt; 0,10 justru menandakan masalah (Tolerance = 1/VIF), bukan bebas. Uji VIF sudah cukup untuk menyimpulkan.'},
-{id:'b3-17',bab:3,q:T.glej+'Kesimpulan yang tepat dari tabel di atas adalah …',
- o:['Tidak ada variabel bebas yang berpengaruh terhadap Y','Model tidak mengalami heteroskedastisitas karena seluruh Sig. &gt; 0,05','Model mengalami heteroskedastisitas karena seluruh Sig. &gt; 0,05','Model mengalami multikolinieritas karena Sig. &gt; 0,05'],a:1,
- e:'Catatan kaki <b>Dependent Variable: abresid</b> berarti ini Uji Glejser. Semua Sig. (0,471; 0,344; 0,957; 0,588) &gt; 0,05, jadi <b>bebas heteroskedastisitas</b>. Pengecoh paling umum: membacanya sebagai regresi biasa terhadap Y, atau membalik logika Sig.'},
-{id:'b3-18',bab:3,q:T.glej2+'Kesimpulan yang tepat adalah …',
- o:['Hanya X2 yang berpengaruh signifikan terhadap Y','Model bebas heteroskedastisitas karena mayoritas Sig. &gt; 0,05','Terjadi gejala heteroskedastisitas pada variabel X2','X1 dan X3 mengalami heteroskedastisitas karena Sig. &gt; 0,05'],a:2,
- e:'Dependent Variable: abresid → Uji Glejser. X2 signifikan memengaruhi |e| (Sig. 0,021 &lt; 0,05), jadi <b>ada heteroskedastisitas</b>. Satu variabel signifikan sudah cukup, tidak berlaku aturan "mayoritas". Membaca tabel ini sebagai pengaruh terhadap Y adalah jebakan.'},
-/* ---------- BAB 4 ---------- */
-{id:'b4-1',bab:4,q:'Dari 8 calon akan dipilih ketua, sekretaris, dan bendahara. Banyak susunan pengurus yang mungkin adalah …',
- o:['56','336','512','40.320'],a:1,
- e:'Jabatan berbeda berarti urutan penting, jadi pakai permutasi: <sub>8</sub>P<sub>3</sub> = 8 × 7 × 6 = <b>336</b>. 56 = <sub>8</sub>C<sub>3</sub> (salah memakai kombinasi); 512 = 8<sup>3</sup> (dianggap boleh berulang); 40.320 = 8!.'},
-{id:'b4-2',bab:4,q:'Mahasiswa harus menjawab 7 dari 10 soal, dan nomor 1–3 <b>wajib</b> dikerjakan. Banyak pilihan soal adalah …',
- o:['120','35','840','210'],a:1,
- e:'Sisa yang dipilih 7 − 3 = 4 dari 10 − 3 = 7 soal: <sub>7</sub>C<sub>4</sub> = (7·6·5·4)/(4·3·2·1) = <b>35</b>. 120 = <sub>10</sub>C<sub>7</sub> (lupa syarat wajib); 840 = <sub>7</sub>P<sub>4</sub> (memakai permutasi); 210 = <sub>10</sub>C<sub>4</sub>.'},
-{id:'b4-3',bab:4,q:'Enam orang duduk mengelilingi meja bundar. Banyak susunan duduk yang berbeda adalah …',
- o:['720','120','60','6'],a:1,
- e:'Permutasi siklis: (n − 1)! = 5! = <b>120</b>. 720 = 6! (perhitungan untuk duduk berjajar); 60 dan 6 tidak sesuai rumus mana pun.'},
-{id:'b4-4',bab:4,q:'Banyak susunan huruf berbeda dari kata <b>STATISTIKA</b> adalah …',
- o:['3.628.800','151.200','75.600','302.400'],a:2,
- e:'10 huruf: S = 2, T = 3, A = 2, I = 2, K = 1. Hasilnya 10! / (2!·3!·2!·2!) = 3.628.800 / 48 = <b>75.600</b>. 3.628.800 = 10! tanpa dibagi; 151.200 = lupa membagi salah satu 2!; 302.400 = hanya membagi 2!·3! (dua pasang huruf kembar terlupa).'},
-{id:'b4-5',bab:4,q:'Dari 10 karyawan akan dibentuk tim beranggotakan 3 orang (tanpa jabatan). Banyak tim yang mungkin adalah …',
- o:['720','120','30','1.000'],a:1,
- e:'Anggota tanpa jabatan berarti urutan tidak penting → kombinasi. Trik coret: <sub>10</sub>C<sub>3</sub> = (10 × 9 × 8)/(3 × 2 × 1) = <b>120</b>. 720 = <sub>10</sub>P<sub>3</sub>; 1.000 = 10<sup>3</sup>; 30 = 10 × 3.'},
-/* ---------- BAB 5 ---------- */
-{id:'b5-1',bab:5,q:'Peluang seorang pelanggan mengajukan komplain adalah 0,2. Dari 5 pelanggan, peluang <b>tepat 1</b> orang komplain adalah …',
- o:['0,0819','0,3277','0,4096','0,7373'],a:2,
- e:'P(X = 1) = <sub>5</sub>C<sub>1</sub> × 0,2<sup>1</sup> × 0,8<sup>4</sup> = 5 × 0,2 × 0,4096 = <b>0,4096</b>. 0,0819 = lupa <sub>5</sub>C<sub>1</sub>; 0,3277 = P(X = 0) = 0,8<sup>5</sup>; 0,7373 = P(X ≤ 1) (angka kumulatif belum dikurangkan).'},
-{id:'b5-2',bab:5,q:'Peluang pasien sembuh 0,4, dan ada 15 pasien. Rata-rata dan varians banyaknya pasien sembuh adalah …',
- o:['μ = 6; σ<sup>2</sup> = 2,4','μ = 6; σ<sup>2</sup> = 3,6','μ = 6; σ<sup>2</sup> = 1,897','μ = 9; σ<sup>2</sup> = 3,6'],a:1,
- e:'Binomial: μ = n·p = 15 × 0,4 = <b>6</b>; σ<sup>2</sup> = n·p·q = 15 × 0,4 × 0,6 = <b>3,6</b>. 1,897 adalah σ (simpangan baku = √3,6); 2,4 = p × 6; μ = 9 memakai q (15 × 0,6).'},
-{id:'b5-3',bab:5,q:'Peluang sebuah transaksi online gagal 0,001. Dalam 2.000 transaksi, peluang <b>paling sedikit 1</b> transaksi gagal adalah … (e<sup>−2</sup> = 0,1353)',
- o:['0,1353','0,2707','0,5940','0,8647'],a:3,
- e:'n besar dan p kecil → pakai Poisson dengan λ = 2.000 × 0,001 = 2. P(X ≥ 1) = 1 − P(X = 0) = 1 − 0,1353 = <b>0,8647</b>. 0,1353 = P(X = 0); 0,2707 = P(X = 1); 0,5940 = P(X ≥ 2).'},
-{id:'b5-4',bab:5,q:'Di sebuah simpang terjadi rata-rata 6 kecelakaan per bulan (1 bulan = 4 minggu). Peluang terjadi <b>tepat 4 kecelakaan dalam seminggu</b> adalah … (e<sup>−1,5</sup> = 0,2231; e<sup>−6</sup> = 0,00248)',
- o:['0,0471','0,1339','0,1255','0,8488'],a:0,
- e:'λ disesuaikan ke interval minggu: 6 ÷ 4 = <b>1,5</b>. P(X = 4) = e<sup>−1,5</sup> · 1,5<sup>4</sup> / 4! = 0,2231 × 5,0625 / 24 = <b>0,0471</b>. 0,1339 memakai λ = 6 (lupa menyesuaikan); 0,1255 = P(X = 3) dengan λ = 1,5; 0,8488 = P(X ≥ 4) per bulan.'},
-{id:'b5-5',bab:5,q:'Ciri khas distribusi Poisson yang membedakannya dari Binomial adalah …',
- o:['Rata-rata sama dengan varians (μ = σ<sup>2</sup> = λ)','Hanya memiliki dua hasil percobaan','Jumlah percobaan n kecil dan tetap','Peluang sukses mendekati 0,5'],a:0,
- e:'Poisson: <b>μ = σ<sup>2</sup> = λ</b>, dipakai untuk kejadian jarang (p kecil) pada n besar atau dalam interval waktu/ruang. "Dua hasil" dan "n kecil tetap" adalah ciri Binomial.'},
-/* ---------- BAB 6 ---------- */
-{id:'b6-1',bab:6,q:'Toko membeli 70% stok dari Pemasok A (cacat 3%) dan 30% dari Pemasok B (cacat 5%). Satu barang diambil acak dan ternyata cacat. Peluang barang itu berasal dari Pemasok B adalah …',
+ e:X(['BLUE adalah singkatan bahasa Inggris. Pecah satu per satu: <b>B</b>est (terbaik), <b>L</b>inear (linear), <b>U</b>nbiased (tidak bias), <b>E</b>stimator (penaksir).',
+  'Maksudnya, penaksir koefisien regresi itu yang terbaik (variansnya paling kecil), berbentuk linear, dan tidak bias (rata-ratanya tepat sasaran).',
+  'Model memenuhi BLUE kalau lima uji asumsi klasik lolos: normalitas, autokorelasi, multikolinieritas, heteroskedastisitas, dan linieritas.'],
+ ['"Unique Estimation", "Basic … Error", dan "Least Unbiased" hanya plesetan yang hurufnya mirip.'],
+ 'BLUE = Best Linear Unbiased Estimator.')},
+
+{id:'u8',s:2,q:'Hasil regresi: Penjualan (juta) = 12,5 + 0,8·Iklan − 2,4·D, dengan D = 1 untuk toko <b>di luar mal</b> dan D = 0 untuk toko <b>di dalam mal</b>. Interpretasi koefisien −2,4 adalah …',
+ o:['Setiap kenaikan iklan 1 juta menurunkan penjualan 2,4 juta','Dengan biaya iklan sama, rata-rata penjualan toko di luar mal 2,4 juta lebih rendah dibanding toko di dalam mal','Toko di dalam mal rata-rata menjual 2,4 juta lebih rendah dibanding toko di luar mal','Penjualan minimum setiap toko adalah 2,4 juta'],a:1,
+ e:X(['<b>Variabel dummy itu apa?</b> Variabel "kategori" (lokasi: dalam mal / luar mal) yang diubah jadi angka 0 dan 1 supaya bisa masuk regresi.',
+  '<b>Masukkan D = 0 (dalam mal):</b> Penjualan = 12,5 + 0,8·Iklan − 2,4·0 = 12,5 + 0,8·Iklan.',
+  '<b>Masukkan D = 1 (luar mal):</b> Penjualan = 12,5 + 0,8·Iklan − 2,4·1 = 10,1 + 0,8·Iklan.',
+  '<b>Bandingkan:</b> pada biaya iklan yang sama, toko luar mal selalu 2,4 juta <b>lebih rendah</b> daripada toko dalam mal. Itulah arti −2,4.'],
+ ['"Kenaikan iklan menurunkan 2,4 juta": efek iklan itu 0,8 (koefisien Iklan), bukan −2,4.','"Toko dalam mal lebih rendah": kebalikannya. Kelompok D = 1 (luar mal) yang lebih rendah.','"Penjualan minimum 2,4 juta": tidak ada hubungannya dengan koefisien dummy.'],
+ 'Koefisien dummy = selisih rata-rata Y antara kelompok kode 1 dan kelompok kode 0.')},
+
+{id:'u9',s:2,q:'Gaji (juta) = 4,2 + 0,35·Pengalaman (tahun) + 0,9·Sertifikat, dengan Sertifikat = 1 (bersertifikat) atau 0 (tidak). Berapa perkiraan gaji karyawan dengan pengalaman 5 tahun yang <b>tidak</b> bersertifikat?',
+ o:['5,95 juta','6,85 juta','5,10 juta','4,55 juta'],a:0,
+ e:X(['<b>Isi nilai setiap variabel.</b> Pengalaman = 5. Tidak bersertifikat berarti Sertifikat = <b>0</b>.',
+  '<b>Masukkan ke persamaan:</b> 4,2 + 0,35 × 5 + 0,9 × 0.',
+  '<b>Hitung satu per satu:</b> 0,35 × 5 = 1,75, dan 0,9 × 0 = 0.',
+  '<b>Jumlahkan:</b> 4,2 + 1,75 + 0 = <b>5,95 juta</b>.'],
+ ['<b>6,85</b>: menganggap bersertifikat (Sertifikat = 1), jadi 0,9 ikut dijumlah.','<b>5,10</b>: 4,2 + 0,9, yaitu lupa pengalaman dan salah memasukkan sertifikat.','<b>4,55</b>: 4,2 + 0,35, yaitu lupa mengalikan 0,35 dengan 5 tahun.'],
+ 'Dummy bernilai 0 berarti koefisiennya "hilang" dari hitungan.')},
+
+{id:'u10',s:2,q:'Variabel "metode pembayaran" punya 3 kategori: tunai, transfer, dan e-wallet. Model regresi memakai konstanta. Berapa variabel dummy yang harus dimasukkan?',
+ o:['1','2','3','4'],a:1,
+ e:X(['<b>Aturannya:</b> jika ada m kategori, buat <b>m − 1</b> dummy. Satu kategori dijadikan pembanding (referensi) yang kodenya 0 di semua dummy.',
+  '<b>Hitung:</b> m = 3, jadi 3 − 1 = <b>2 dummy</b>. Contohnya D<sub>1</sub> = 1 kalau transfer, D<sub>2</sub> = 1 kalau e-wallet. Tunai = (0, 0) menjadi pembanding.',
+  '<b>Kenapa tidak 3?</b> Kalau ketiganya dimasukkan bersama konstanta, D<sub>1</sub> + D<sub>2</sub> + D<sub>3</sub> selalu = 1, sama persis dengan konstanta. Ini disebut <i>dummy trap</i> (multikolinieritas sempurna), dan SPSS tidak bisa menghitungnya.'],
+ ['<b>1</b>: hanya cukup untuk 2 kategori.','<b>3</b>: kena dummy trap.','<b>4</b>: lebih banyak dari jumlah kategori.'],
+ 'Jumlah dummy = jumlah kategori − 1.')},
+
+/* ---------- No. 11–15 · Probabilitas bersyarat & Bayes ---------- */
+{id:'u11',s:3,q:'Mesin A, B, C memproduksi 50%, 30%, 20% produk dengan tingkat cacat 1%, 2%, 3%. Satu produk diambil acak dan ternyata <b>cacat</b>. Peluang produk itu dari mesin C adalah …',
+ o:['0,353','0,006','0,017','0,200'],a:0,
+ e:X(['<b>Kenali tipe soal.</b> Kita sudah tahu hasilnya (cacat) dan ditanya asalnya (mesin C). Pola "tahu akibat, tanya sebab" seperti ini adalah ciri <b>Teorema Bayes</b>.',
+  '<b>Ubah persen ke desimal.</b> Peluang awal: P(A) = 0,50; P(B) = 0,30; P(C) = 0,20. Peluang cacat tiap mesin: P(cacat|A) = 0,01; P(cacat|B) = 0,02; P(cacat|C) = 0,03.',
+  '<b>Hitung tiap jalur pohon</b> (peluang awal × peluang cacat): A = 0,50 × 0,01 = 0,005; B = 0,30 × 0,02 = 0,006; C = 0,20 × 0,03 = 0,006.',
+  '<b>Jumlahkan semua jalur yang cacat</b> (peluang total cacat): 0,005 + 0,006 + 0,006 = <b>0,017</b>.',
+  '<b>Bagi jalur yang ditanya dengan total:</b> P(C|cacat) = 0,006 ÷ 0,017 = <b>0,353</b>.'],
+ ['<b>0,006</b>: baru jalur C saja (belum dibagi total).','<b>0,017</b>: peluang total cacat, bukan yang ditanya.','<b>0,200</b>: peluang awal mesin C, sebelum tahu produknya cacat.'],
+ 'Bayes = jalur yang ditanya ÷ jumlah semua jalur menuju kejadian yang diketahui.')},
+
+{id:'u12',s:3,q:'Toko membeli 70% stok dari Pemasok A (cacat 3%) dan 30% dari Pemasok B (cacat 5%). Satu barang diambil acak dan ternyata cacat. Peluang barang itu dari Pemasok B adalah …',
  o:['0,015','0,036','0,4167','0,5833'],a:2,
- e:'Jalur cacat: A = 0,7 × 0,03 = 0,021; B = 0,3 × 0,05 = 0,015. P(cacat) = 0,036. P(B | cacat) = 0,015 ÷ 0,036 = <b>0,4167</b>. 0,015 = peluang gabungan; 0,036 = peluang total; 0,5833 = P(A | cacat).'},
-{id:'b6-2',bab:6,q:'Di sebuah kafe, 60% pengunjung membeli kopi dan 30% membeli kopi <b>dan</b> roti. Jika seorang pengunjung diketahui membeli kopi, peluang ia juga membeli roti adalah …',
+ e:X(['<b>Tipe soal:</b> diketahui cacat, ditanya asalnya, jadi pakai Bayes.',
+  '<b>Data:</b> P(A) = 0,7; P(B) = 0,3; P(cacat|A) = 0,03; P(cacat|B) = 0,05.',
+  '<b>Jalur cacat:</b> A = 0,7 × 0,03 = 0,021; B = 0,3 × 0,05 = 0,015.',
+  '<b>Total cacat:</b> 0,021 + 0,015 = <b>0,036</b>.',
+  '<b>Hasil:</b> P(B|cacat) = 0,015 ÷ 0,036 = <b>0,4167</b>.'],
+ ['<b>0,015</b>: jalur B saja, belum dibagi.','<b>0,036</b>: total cacat.','<b>0,5833</b>: P(A|cacat) = 0,021 ÷ 0,036, mesin yang tertukar.'],
+ 'Cek jawaban: P(A|cacat) + P(B|cacat) harus = 1 (0,5833 + 0,4167 = 1 ✓).')},
+
+{id:'u13',s:3,q:'Di sebuah kafe, 60% pengunjung membeli kopi dan 30% membeli kopi <b>dan</b> roti. Jika seorang pengunjung diketahui membeli kopi, peluang ia juga membeli roti adalah …',
  o:['0,18','0,30','0,50','0,90'],a:2,
- e:'P(Roti | Kopi) = P(Kopi ∩ Roti) ÷ P(Kopi) = 0,30 ÷ 0,60 = <b>0,50</b>. 0,18 = mengalikan; 0,30 = peluang gabungan; 0,90 = menjumlahkan.'},
-{id:'b6-3',bab:6,q:'P(pelanggan membeli produk A) = 0,45; P(membeli B) = 0,35; P(membeli keduanya) = 0,15. Peluang pelanggan membeli A <b>atau</b> B adalah …',
+ e:X(['<b>Kata kunci "jika diketahui"</b> → ini peluang bersyarat, P(Roti | Kopi). Baca: "peluang roti, dengan syarat sudah pasti beli kopi".',
+  '<b>Rumus:</b> P(Roti | Kopi) = P(Kopi dan Roti) ÷ P(Kopi). Penyebutnya selalu kejadian yang sudah diketahui.',
+  '<b>Masukkan angka:</b> 0,30 ÷ 0,60 = <b>0,50</b>.',
+  '<b>Logikanya:</b> dari 60 orang pembeli kopi (anggap ada 100 pengunjung), 30 orang juga beli roti. 30 dari 60 = setengah.'],
+ ['<b>0,18</b> = 0,6 × 0,3, padahal yang diminta pembagian, bukan perkalian.','<b>0,30</b> = peluang beli keduanya, belum dibagi.','<b>0,90</b> = 0,6 + 0,3, padahal yang diminta pembagian, bukan penjumlahan.'],
+ '"Jika diketahui" → bagi dengan peluang kejadian yang diketahui.')},
+
+{id:'u14',s:3,q:'P(pelanggan membeli produk A) = 0,45; P(membeli B) = 0,35; P(membeli keduanya) = 0,15. Peluang pelanggan membeli A <b>atau</b> B adalah …',
  o:['0,80','0,65','0,1575','0,50'],a:1,
- e:'A dan B tidak saling menghilangkan (bisa dibeli bersamaan): P(A ∪ B) = 0,45 + 0,35 − 0,15 = <b>0,65</b>. 0,80 lupa mengurangkan irisan; 0,1575 = 0,45 × 0,35 (aturan DAN).'},
-{id:'b6-4',bab:6,q:'Kotak berisi 5 bola merah dan 3 biru. Diambil 2 bola satu per satu <b>tanpa pengembalian</b>. Peluang keduanya merah adalah …',
+ e:X(['<b>Kata kunci "atau"</b> → aturan penjumlahan.',
+  '<b>Cek: bisa terjadi bersamaan?</b> Bisa, karena ada pelanggan yang beli keduanya (0,15). Jadi A dan B <b>tidak saling menghilangkan</b>.',
+  '<b>Rumus:</b> P(A atau B) = P(A) + P(B) − P(A dan B). Irisan dikurangi sekali karena orang yang beli keduanya sudah terhitung dua kali (di A dan di B).',
+  '<b>Hitung:</b> 0,45 + 0,35 − 0,15 = <b>0,65</b>.'],
+ ['<b>0,80</b>: lupa mengurangkan irisan 0,15.','<b>0,1575</b> = 0,45 × 0,35, padahal ini aturan "dan" untuk kejadian bebas.','<b>0,50</b>: tidak ada dasar hitungannya.'],
+ '"Atau" = tambah. Kalau bisa terjadi bersamaan, kurangi irisannya.')},
+
+{id:'u15',s:3,q:'Kotak berisi 5 bola merah dan 3 biru. Diambil 2 bola satu per satu <b>tanpa pengembalian</b>. Peluang keduanya merah adalah …',
  o:['25/64 ≈ 0,391','5/14 ≈ 0,357','5/8 = 0,625','15/64 ≈ 0,234'],a:1,
- e:'Tanpa pengembalian berarti bersyarat: (5/8) × (4/7) = 20/56 = <b>5/14 ≈ 0,357</b>. 25/64 adalah hitungan dengan pengembalian (kejadian bebas); 5/8 hanya peluang pengambilan pertama; 15/64 = merah lalu biru dengan pengembalian.'},
-/* ---------- BAB 7 ---------- */
-{id:'b7-1',bab:7,q:'Skor tes berdistribusi normal, μ = 500, σ = 100. Peluang skor <b>lebih dari 650</b> adalah …<p class="fn">Tabel luas 0 → Z: Z = 1,50 → 0,4332</p>',
- o:['0,0668','0,4332','0,5668','0,9332'],a:0,
- e:'Z = (650 − 500)/100 = 1,50. Ekor kanan: 0,5 − 0,4332 = <b>0,0668</b>. 0,4332 = lupa mengurangkan dari 0,5; 0,9332 = P(Z &lt; 1,5); 0,5668 = 0,5 + 0,0668.'},
-{id:'b7-2',bab:7,q:'Skor tes berdistribusi normal, μ = 500, σ = 100. Peluang skor <b>antara 400 dan 650</b> adalah …<p class="fn">Tabel luas 0 → Z: Z = 1,00 → 0,3413 · Z = 1,50 → 0,4332</p>',
+ e:X(['<b>Kata kunci "keduanya"</b> = merah <b>dan</b> merah, jadi pakai perkalian.',
+  '<b>Ambilan pertama:</b> ada 5 merah dari 8 bola, jadi peluangnya 5/8.',
+  '<b>Ambilan kedua (tanpa pengembalian):</b> satu bola merah sudah diambil dan tidak dikembalikan. Sisanya 4 merah dari 7 bola, jadi peluangnya 4/7.',
+  '<b>Kalikan:</b> 5/8 × 4/7 = 20/56 = <b>5/14 ≈ 0,357</b>.'],
+ ['<b>25/64</b> = 5/8 × 5/8: ini hitungan kalau bola dikembalikan (dengan pengembalian).','<b>5/8</b>: hanya ambilan pertama.','<b>15/64</b> = 5/8 × 3/8: merah lalu biru, dan dihitung dengan pengembalian.'],
+ 'Tanpa pengembalian → isi kotak berkurang, jadi penyebut ambilan kedua ikut berkurang 1.')},
+
+/* ---------- No. 16–20 · Permutasi & kombinasi ---------- */
+{id:'u16',s:4,q:'Dari 8 calon akan dipilih ketua, sekretaris, dan bendahara. Banyak susunan pengurus yang mungkin adalah …',
+ o:['56','336','512','40.320'],a:1,
+ e:X(['<b>Tanya: urutan penting atau tidak?</b> Penting. Andi jadi ketua dan Budi jadi sekretaris berbeda dengan sebaliknya. Jadi ini <b>permutasi</b>.',
+  '<b>Cara kotak (slot):</b> ada 3 kursi jabatan. Kursi ketua bisa diisi 8 orang. Kursi sekretaris tinggal 7 orang (satu sudah jadi ketua). Kursi bendahara tinggal 6 orang.',
+  '<b>Kalikan:</b> 8 × 7 × 6 = <b>336</b>.',
+  '<b>Pakai rumus juga sama:</b> <sub>8</sub>P<sub>3</sub> = 8! ÷ (8 − 3)! = 8! ÷ 5! = 8 × 7 × 6 = 336.'],
+ ['<b>56</b> = <sub>8</sub>C<sub>3</sub>: rumus kombinasi, padahal jabatannya berbeda-beda.','<b>512</b> = 8 × 8 × 8: seolah satu orang boleh merangkap semua jabatan.','<b>40.320</b> = 8!: menyusun kedelapan orang sekaligus.'],
+ 'Jabatan berbeda / juara 1-2-3 / menyusun → permutasi.')},
+
+{id:'u17',s:4,q:'Mahasiswa harus menjawab 7 dari 10 soal, dan nomor 1–3 <b>wajib</b> dikerjakan. Banyak pilihan soal adalah …',
+ o:['120','35','840','210'],a:1,
+ e:X(['<b>Urutan penting?</b> Tidak. Mengerjakan nomor 4 lalu 5 atau 5 lalu 4 hasilnya sama. Jadi pakai <b>kombinasi</b>.',
+  '<b>Soal wajib sudah pasti diambil</b>, jadi tidak perlu dipilih lagi. Keluarkan dari hitungan.',
+  '<b>Sisa yang harus dipilih:</b> 7 − 3 = <b>4 soal</b>.',
+  '<b>Sisa soal yang tersedia:</b> 10 − 3 = <b>7 soal</b> (nomor 4–10).',
+  '<b>Hitung</b> <sub>7</sub>C<sub>4</sub> = (7 × 6 × 5 × 4) ÷ (4 × 3 × 2 × 1) = 840 ÷ 24 = <b>35</b>.'],
+ ['<b>120</b> = <sub>10</sub>C<sub>7</sub>: lupa ada soal wajib.','<b>840</b> = <sub>7</sub>P<sub>4</sub>: memakai permutasi.','<b>210</b> = <sub>10</sub>C<sub>4</sub>: memilih dari 10, padahal soal wajib harus dikeluarkan dulu.'],
+ 'Soal "wajib": kurangi jumlah yang dipilih DAN jumlah yang tersedia dengan banyaknya soal wajib.')},
+
+{id:'u18',s:4,q:'Enam orang duduk mengelilingi meja bundar. Banyak susunan duduk yang berbeda adalah …',
+ o:['720','120','60','6'],a:1,
+ e:X(['<b>Melingkar = permutasi siklis.</b> Di meja bundar tidak ada kursi "pertama", jadi kalau semua orang bergeser satu kursi, susunannya dianggap sama.',
+  '<b>Triknya:</b> kunci satu orang sebagai patokan, lalu susun sisanya.',
+  '<b>Rumus:</b> (n − 1)! = (6 − 1)! = 5! = 5 × 4 × 3 × 2 × 1 = <b>120</b>.'],
+ ['<b>720</b> = 6!: rumus untuk duduk berjajar, bukan melingkar.','<b>60</b> dan <b>6</b>: tidak sesuai rumus apa pun untuk kasus ini.'],
+ 'Melingkar → (n − 1)!')},
+
+{id:'u19',s:4,q:'Banyak susunan huruf berbeda dari kata <b>STATISTIKA</b> adalah …',
+ o:['3.628.800','151.200','75.600','302.400'],a:2,
+ e:X(['<b>Hitung jumlah huruf:</b> S-T-A-T-I-S-T-I-K-A = <b>10 huruf</b>.',
+  '<b>Cari huruf yang kembar:</b> S muncul 2 kali, T 3 kali, A 2 kali, I 2 kali, K 1 kali.',
+  '<b>Kenapa harus dibagi?</b> Menukar dua huruf S tidak menghasilkan kata baru, jadi susunan kembar harus dibuang dengan membagi faktorial jumlah tiap huruf kembar.',
+  '<b>Rumus:</b> 10! ÷ (2! × 3! × 2! × 2!) = 3.628.800 ÷ (2 × 6 × 2 × 2) = 3.628.800 ÷ 48 = <b>75.600</b>.'],
+ ['<b>3.628.800</b> = 10!: tidak dibagi sama sekali.','<b>151.200</b>: lupa membagi satu 2!.','<b>302.400</b> = 10! ÷ (2! × 3!): dua pasang huruf kembar lupa ikut dibagi.'],
+ 'Huruf kembar: n! dibagi faktorial jumlah tiap huruf yang sama.')},
+
+{id:'u20',s:4,q:'Dari 10 karyawan akan dibentuk tim beranggotakan 3 orang (tanpa jabatan). Banyak tim yang mungkin adalah …',
+ o:['720','120','30','1.000'],a:1,
+ e:X(['<b>Urutan penting?</b> Tidak. Tim {Ani, Budi, Citra} sama saja dengan {Citra, Ani, Budi}. Jadi pakai <b>kombinasi</b>.',
+  '<b>Rumus:</b> <sub>10</sub>C<sub>3</sub> = 10! ÷ (7! × 3!).',
+  '<b>Trik coret:</b> 10! = 10 × 9 × 8 × 7!, sehingga 7! di atas dan di bawah saling coret. Sisanya (10 × 9 × 8) ÷ (3 × 2 × 1).',
+  '<b>Sederhanakan dulu:</b> 9 ÷ 3 = 3 dan 8 ÷ 2 = 4, sehingga 10 × 3 × 4 = <b>120</b>.'],
+ ['<b>720</b> = <sub>10</sub>P<sub>3</sub>: dianggap ada jabatan.','<b>1.000</b> = 10³: dianggap orang boleh dipilih berulang.','<b>30</b> = 10 × 3: tidak ada dasarnya.'],
+ 'Memilih anggota / tim / perwakilan → kombinasi.')},
+
+/* ---------- No. 21–25 · Binomial, Poisson, Normal ---------- */
+{id:'u21',s:5,q:'Peluang seorang pelanggan mengajukan komplain adalah 0,2. Dari 5 pelanggan, peluang <b>tepat 1</b> orang komplain adalah …',
+ o:['0,0819','0,3277','0,4096','0,7373'],a:2,
+ e:X(['<b>Kenali distribusinya.</b> Jumlah percobaannya tetap (5 orang), hasilnya cuma dua (komplain/tidak), dan peluangnya sama tiap orang. Ini <b>Binomial</b>.',
+  '<b>Isi parameter:</b> n = 5, x = 1 (tepat 1 orang), p = 0,2 (peluang "sukses" = komplain), q = 1 − p = 0,8.',
+  '<b>Rumus:</b> P(X = x) = <sub>n</sub>C<sub>x</sub> × p<sup>x</sup> × q<sup>n−x</sup>.',
+  '<b>Hitung bagian-bagiannya:</b> <sub>5</sub>C<sub>1</sub> = 5; p<sup>1</sup> = 0,2; q<sup>4</sup> = 0,8 × 0,8 × 0,8 × 0,8 = 0,4096.',
+  '<b>Kalikan:</b> 5 × 0,2 × 0,4096 = 1 × 0,4096 = <b>0,4096</b>.'],
+ ['<b>0,0819</b> = 0,2 × 0,4096: lupa mengalikan <sub>5</sub>C<sub>1</sub> = 5.','<b>0,3277</b> = 0,8<sup>5</sup> = P(X = 0), yaitu peluang tidak ada yang komplain.','<b>0,7373</b> = P(X = 0) + P(X = 1): kumulatif "paling banyak 1", bukan "tepat 1".'],
+ '"Tepat x" → pakai rumus langsung. "Paling banyak" atau "paling sedikit" → jumlahkan beberapa nilai.')},
+
+{id:'u22',s:5,q:'Peluang sebuah transaksi online gagal 0,001. Dalam 2.000 transaksi, peluang <b>paling sedikit 1</b> transaksi gagal adalah … (e<sup>−2</sup> = 0,1353)',
+ o:['0,1353','0,2707','0,5940','0,8647'],a:3,
+ e:X(['<b>Kenali distribusinya.</b> n sangat besar (2.000) dan p sangat kecil (0,001), jadi Binomial didekati dengan <b>Poisson</b>.',
+  '<b>Hitung λ (rata-rata kejadian):</b> λ = n × p = 2.000 × 0,001 = <b>2</b>.',
+  '<b>"Paling sedikit 1"</b> = 1, 2, 3, … sampai tak hingga. Terlalu banyak untuk dihitung satu per satu, jadi pakai komplemen: 1 − P(X = 0).',
+  '<b>Hitung P(X = 0):</b> e<sup>−λ</sup> × λ<sup>0</sup> ÷ 0! = e<sup>−2</sup> × 1 ÷ 1 = 0,1353.',
+  '<b>Jawaban:</b> 1 − 0,1353 = <b>0,8647</b>.'],
+ ['<b>0,1353</b>: P(X = 0), lupa dikurangkan dari 1.','<b>0,2707</b>: P(X = 1) = e<sup>−2</sup> × 2 ÷ 1.','<b>0,5940</b> = P(X ≥ 2) = 1 − 0,1353 − 0,2707.'],
+ '"Paling sedikit 1" → 1 − P(0). Ingat 0! = 1 dan λ<sup>0</sup> = 1.')},
+
+{id:'u23',s:5,q:'Di sebuah simpang terjadi rata-rata 6 kecelakaan per bulan (1 bulan = 4 minggu). Peluang terjadi <b>tepat 4 kecelakaan dalam seminggu</b> adalah … (e<sup>−1,5</sup> = 0,2231; e<sup>−6</sup> = 0,00248)',
+ o:['0,0471','0,1339','0,1255','0,8488'],a:0,
+ e:X(['<b>Kenali distribusinya.</b> Menghitung kejadian dalam suatu interval waktu dengan rata-rata tertentu → <b>Poisson</b>.',
+  '<b>Sesuaikan λ dengan interval yang ditanya.</b> Rata-ratanya per bulan, tetapi yang ditanya per minggu. λ per minggu = 6 ÷ 4 = <b>1,5</b>.',
+  '<b>Rumus:</b> P(X = 4) = e<sup>−1,5</sup> × 1,5<sup>4</sup> ÷ 4!.',
+  '<b>Hitung bagian-bagiannya:</b> 1,5<sup>4</sup> = 1,5 × 1,5 × 1,5 × 1,5 = 5,0625; 4! = 24; e<sup>−1,5</sup> = 0,2231.',
+  '<b>Gabungkan:</b> 0,2231 × 5,0625 ÷ 24 = 1,1295 ÷ 24 = <b>0,0471</b>.'],
+ ['<b>0,1339</b>: memakai λ = 6 (lupa diubah ke minggu).','<b>0,1255</b>: P(X = 3), x-nya salah.','<b>0,8488</b>: P(X ≥ 4) per bulan, beda pertanyaan.'],
+ 'λ harus seinterval dengan pertanyaan (per hari / minggu / bulan).')},
+
+{id:'u24',s:5,q:'Skor tes berdistribusi normal, μ = 500, σ = 100. Peluang skor <b>antara 400 dan 650</b> adalah …<p class="fn">Tabel luas 0 → Z: Z = 1,00 → 0,3413 · Z = 1,50 → 0,4332</p>',
  o:['0,0919','0,2255','0,6826','0,7745'],a:3,
- e:'Z<sub>1</sub> = −1,00; Z<sub>2</sub> = 1,50. Dua batas di sisi berbeda (beda sisi) → <b>jumlahkan</b>: 0,3413 + 0,4332 = <b>0,7745</b>. 0,0919 = dikurangkan (dianggap sesisi); 0,6826 = luas −1 &lt; Z &lt; 1; 0,2255 = 1 − 0,7745.'},
-{id:'b7-3',bab:7,q:'Nilai ujian berdistribusi normal, μ = 70, σ = 8. Peluang nilai <b>kurang dari 60</b> adalah …<p class="fn">Tabel kumulatif (−∞ → Z): Z = −1,25 → 0,1056 · Z = 1,25 → 0,8944</p>',
+ e:X(['<b>Ubah nilai X jadi Z</b> dengan rumus Z = (X − μ) ÷ σ. Z artinya "berapa langkah σ dari rata-rata".',
+  '<b>Batas bawah:</b> Z<sub>1</sub> = (400 − 500) ÷ 100 = <b>−1,00</b> (satu langkah di kiri rata-rata).',
+  '<b>Batas atas:</b> Z<sub>2</sub> = (650 − 500) ÷ 100 = <b>1,50</b> (satu setengah langkah di kanan).',
+  '<b>Gambar kurvanya.</b> Daerahnya dari −1 sampai +1,5, jadi <b>melewati titik tengah (0)</b>. Ini pola "beda sisi".',
+  '<b>Baca tabel luas 0→Z</b> (untuk Z negatif, pakai angka positifnya karena kurva simetris): L(1,00) = 0,3413 dan L(1,50) = 0,4332.',
+  '<b>Beda sisi → jumlahkan:</b> 0,3413 + 0,4332 = <b>0,7745</b>.'],
+ ['<b>0,0919</b> = 0,4332 − 0,3413: dikurangkan, padahal pengurangan hanya untuk dua batas di sisi yang sama.','<b>0,6826</b>: luas −1 sampai +1, batas atasnya salah.','<b>0,2255</b> = 1 − 0,7745: luas di luar daerah yang ditanya.'],
+ 'Area melewati 0 → jumlahkan dua luas. Area di satu sisi → kurangkan.')},
+
+{id:'u25',s:5,q:'Nilai ujian berdistribusi normal, μ = 70, σ = 8. Peluang nilai <b>kurang dari 60</b> adalah …<p class="fn">Tabel kumulatif (−∞ → Z): Z = −1,25 → 0,1056 · Z = 1,25 → 0,8944</p>',
  o:['0,1056','0,3944','0,8944','0,6056'],a:0,
- e:'Z = (60 − 70)/8 = −1,25. Tabel <b>kumulatif</b> langsung memberi luas di kiri Z: Φ(−1,25) = <b>0,1056</b>. 0,3944 adalah luas 0→Z (0,8944 − 0,5), bukan luas ekor; 0,8944 = P(Z &lt; +1,25); 0,6056 = 0,5 + 0,1056.'},
-{id:'b7-4',bab:7,q:'Tabel Z di lembar soal menunjukkan: Z = 0,00 → 0,5000 dan Z = 1,00 → 0,8413. Berapa P(0 &lt; Z &lt; 1)?',
- o:['0,8413','0,5000','0,3413','0,1587'],a:2,
- e:'Baris Z = 0 bernilai 0,5000 berarti tabel <b>kumulatif</b> (tipe 2). P(0 &lt; Z &lt; 1) = Φ(1) − Φ(0) = 0,8413 − 0,5000 = <b>0,3413</b>. 0,8413 = P(Z &lt; 1); 0,1587 = P(Z &gt; 1).'}
+ e:X(['<b>Ubah ke Z:</b> Z = (60 − 70) ÷ 8 = −10 ÷ 8 = <b>−1,25</b>.',
+  '<b>Kenali jenis tabel.</b> Soal menyebut tabel <b>kumulatif</b>: angkanya langsung luas dari ujung kiri (−∞) sampai Z.',
+  '<b>"Kurang dari 60"</b> = semua daerah di kiri Z = −1,25. Tabel kumulatif langsung memberi angka itu.',
+  '<b>Baca:</b> Φ(−1,25) = <b>0,1056</b>. Tidak perlu menambah atau mengurangi 0,5.'],
+ ['<b>0,3944</b> = 0,8944 − 0,5: ini luas dari 0 ke Z, bukan ekor kiri.','<b>0,8944</b>: luas di kiri Z = +1,25, tanda Z-nya salah.','<b>0,6056</b> = 0,5 + 0,1056: menambah 0,5 yang tidak perlu.'],
+ 'Tabel kumulatif (baris Z = 0 berisi 0,5000) → P(Z < z) langsung dibaca.')},
+
+/* ---------- No. 26–45 · Membaca output SPSS ---------- */
+{id:'u26',s:6,q:T.desc+'Berapa <b>rasio skewness</b> residual?',
+ o:['0,105','0,218','−1,071','4,581'],a:1,
+ e:X(['<b>Rasio skewness dipakai untuk uji normalitas</b> versi dosen. Rumusnya: Skewness Statistic ÷ Skewness Std. Error.',
+  '<b>Cari angkanya di tabel:</b> kolom Skewness Statistic = .105 (cara SPSS menulis 0,105), kolom Skewness Std. Error = .481.',
+  '<b>Bagi:</b> 0,105 ÷ 0,481 = <b>0,218</b>.'],
+ ['<b>0,105</b>: angka Statistic mentah, belum dibagi.','<b>−1,071</b>: ini rasio kurtosis (−1,002 ÷ 0,935).','<b>4,581</b> = 0,481 ÷ 0,105: pembagiannya terbalik.'],
+ 'Rasio = Statistic ÷ Std. Error. SPSS menulis desimal pakai titik dan tanpa nol di depan (.105 = 0,105).')},
+
+{id:'u27',s:6,q:T.desc+'Kesimpulan uji normalitas berdasarkan tabel di atas adalah …',
+ o:['Tidak normal, karena kurtosis bernilai negatif','Normal, karena rasio skewness (0,218) dan rasio kurtosis (−1,071) berada di antara −2 dan +2','Normal, karena Mean residual = 0','Tidak normal, karena Std. Deviation > 1'],a:1,
+ e:X(['<b>Hitung rasio skewness:</b> 0,105 ÷ 0,481 = 0,218.',
+  '<b>Hitung rasio kurtosis:</b> −1,002 ÷ 0,935 = −1,071.',
+  '<b>Bandingkan dengan batas −2 sampai +2.</b> 0,218 masuk ✓ dan −1,071 masuk ✓.',
+  '<b>Kesimpulan:</b> keduanya di dalam batas, jadi residual <b>berdistribusi normal</b>.'],
+ ['"Kurtosis negatif berarti tidak normal": salah, yang dilihat rasionya, bukan tandanya.','"Mean = 0": rata-rata residual regresi selalu sekitar 0, jadi tidak bisa dipakai untuk menilai normalitas.','"Std. Deviation > 1": tidak dipakai dalam uji ini.'],
+ 'Normal jika KEDUA rasio berada di −2…+2.')},
+
+{id:'u28',s:6,q:'Output Descriptives residual: Skewness Statistic = 1,120 (Std. Error 0,481); Kurtosis Statistic = −0,850 (Std. Error 0,935). Kesimpulannya …',
+ o:['Normal, karena 1,120 dan −0,850 berada di antara −2 dan +2','Tidak normal, karena rasio skewness 2,33 berada di luar −2 s/d +2','Normal, karena rasio kurtosis −0,91 berada di antara −2 s/d +2','Tidak dapat ditentukan tanpa histogram'],a:1,
+ e:X(['<b>Jangan langsung lihat angka Statistic.</b> Yang dibandingkan dengan ±2 adalah <b>rasio</b>-nya.',
+  '<b>Rasio skewness:</b> 1,120 ÷ 0,481 = <b>2,33</b>, lebih dari +2 ✗.',
+  '<b>Rasio kurtosis:</b> −0,850 ÷ 0,935 = <b>−0,91</b>, masih di dalam ✓.',
+  '<b>Aturannya keduanya harus lolos.</b> Satu gagal saja sudah cukup untuk menyimpulkan <b>tidak normal</b>.'],
+ ['"1,120 dan −0,850 di antara ±2": membaca Statistic mentah. Ini jebakan utama soal normalitas.','"Rasio kurtosis aman jadi normal": hanya melihat satu rasio.','"Perlu histogram": cara dosen justru memakai rasio, bukan gambar.'],
+ 'Selalu bagi dulu dengan Std. Error sebelum dibandingkan dengan ±2.')},
+
+{id:'u29',s:6,q:T.msAyam+'Interpretasi nilai R Square yang tepat adalah …',
+ o:['97,1% variasi Y dijelaskan oleh X1–X4','94,3% variasi Y dijelaskan oleh X1–X4, sisanya 5,7% oleh faktor lain di luar model','93,0% variasi Y dijelaskan oleh X1–X4, sisanya 7,0% oleh faktor lain','94,3% variasi X dijelaskan oleh Y'],a:1,
+ e:X(['<b>Cari kolom yang benar.</b> Tabel Model Summary punya kolom R, R Square, Adjusted R Square, dan seterusnya. Yang ditanya <b>R Square</b> = .943.',
+  '<b>Ubah ke persen:</b> 0,943 × 100% = <b>94,3%</b>.',
+  '<b>Sisanya:</b> 100% − 94,3% = <b>5,7%</b>, dijelaskan faktor di luar model.',
+  '<b>Arahnya:</b> X (variabel bebas) yang menjelaskan Y (variabel terikat), bukan sebaliknya.'],
+ ['<b>97,1%</b>: itu kolom R (korelasi), bukan R Square.','<b>93,0%</b>: itu Adjusted R Square.','"Variasi X dijelaskan Y": arahnya terbalik.'],
+ 'R = keeratan. R Square = persentase penjelasan.')},
+
+{id:'u30',s:6,q:T.msAyam+DW+'Kesimpulan uji autokorelasi adalah …',
+ o:['Tidak ada autokorelasi','Ada autokorelasi positif','Tidak dapat disimpulkan','Ada autokorelasi negatif'],a:2,
+ e:X(['<b>Ambil nilai DW</b> dari kolom paling kanan Model Summary: <b>1,065</b>.',
+  '<b>Ambil dL dan dU</b> dari keterangan: dL = 0,9864 dan dU = 1,7855.',
+  '<b>Hitung dua batas lainnya:</b> 4 − dU = 2,2145 dan 4 − dL = 3,0136.',
+  '<b>Susun garisnya:</b> 0 —[positif]— 0,9864 —[ragu-ragu]— 1,7855 —[aman]— 2,2145 —[ragu-ragu]— 3,0136 —[negatif]— 4.',
+  '<b>Letakkan 1,065:</b> lebih besar dari 0,9864 tetapi lebih kecil dari 1,7855, jadi masuk zona ragu-ragu. Kesimpulan: <b>tidak dapat disimpulkan</b>.'],
+ ['"Tidak ada autokorelasi": zona aman baru dimulai dari 1,7855.','"Positif": hanya jika DW < 0,9864.','"Negatif": hanya jika DW > 3,0136.'],
+ 'Gambar garis DW di kertas coretan, lalu letakkan nilai DW-nya.')},
+
+{id:'u31',s:6,q:T.msAyam+'Untuk membandingkan model regresi berganda dengan <b>jumlah variabel bebas berbeda</b>, kolom yang paling tepat dilihat adalah …',
+ o:['R','R Square','Adjusted R Square','Durbin-Watson'],a:2,
+ e:X(['<b>Masalah R Square:</b> setiap kali X ditambah, R Square pasti naik walaupun X tambahan itu tidak berguna. Jadi tidak adil untuk membandingkan model dengan jumlah X yang berbeda.',
+  '<b>Adjusted R Square</b> sudah "dihukum" sesuai jumlah variabel bebas, sehingga lebih jujur untuk perbandingan.',
+  'Di tabel ini: R Square .943 dan Adjusted .930. Adjusted selalu sedikit lebih kecil.'],
+ ['<b>R</b>: hanya keeratan hubungan.','<b>R Square</b>: bias naik kalau X ditambah.','<b>Durbin-Watson</b>: untuk uji autokorelasi, tidak ada hubungannya.'],
+ 'Regresi berganda → laporkan Adjusted R Square.')},
+
+{id:'u32',s:6,q:T.clAnova+'Kesimpulan uji F berdasarkan tabel ANOVA di atas adalah …',
+ o:['Service, Product Quality, Reward, dan Promosi secara simultan berpengaruh signifikan terhadap Customer Loyalty','Hanya Service yang berpengaruh terhadap Customer Loyalty','Model tidak layak karena F > 1','Secara simultan tidak berpengaruh karena Sig. = 0,000'],a:0,
+ e:X(['<b>Tabel ANOVA = Uji F</b>, yaitu menguji apakah semua X <b>bersama-sama (simultan)</b> memengaruhi Y.',
+  '<b>Sig. itu apa?</b> Peluang hasil ini cuma kebetulan. Kalau Sig. < 0,05, berarti bukan kebetulan → <b>signifikan</b>.',
+  '<b>Baca baris Regression:</b> F = 58,858 dan Sig. = .000. Tulisan .000 artinya kurang dari 0,0005, jadi pasti < 0,05.',
+  '<b>Kesimpulan:</b> keempat variabel secara simultan berpengaruh signifikan, dan model layak dipakai.'],
+ ['"Hanya Service": uji F tidak menilai variabel satu per satu (itu tugas uji t).','"Tidak layak karena F > 1": F besar justru bagus.','"Tidak berpengaruh karena Sig. 0,000": terbalik. Sig. kecil berarti signifikan.'],
+ 'ANOVA → simultan (bersama-sama). Coefficients (uji t) → parsial (sendiri-sendiri).')},
+
+{id:'u33',s:6,q:T.clAnova+'Interpretasi koefisien determinasi yang tepat adalah …',
+ o:['Variabel independen berkontribusi 90,4% terhadap variabel dependen, 9,6% lainnya dipengaruhi faktor di luar penelitian','Kontribusi 90,4%, sisanya 5,9% dipengaruhi faktor di dalam penelitian','Kontribusi 95,1%, sisanya 5,9% dipengaruhi faktor di luar penelitian','Kontribusi 9,6%, sisanya 90,4% faktor lain'],a:0,
+ e:X(['<b>Tabel ANOVA tidak menulis R Square, tapi bisa dihitung:</b> R² = SS Regression ÷ SS Total.',
+  '<b>Ambil angkanya:</b> SS Regression = 287.946,616; SS Total = 318.522,800.',
+  '<b>Bagi:</b> 287.946,616 ÷ 318.522,800 = <b>0,904</b> → 90,4%.',
+  '<b>Sisanya:</b> 100% − 90,4% = <b>9,6%</b>, dari faktor di luar penelitian.'],
+ ['<b>95,1%</b> = √0,904, yaitu nilai R (korelasi), bukan R².','"Sisanya 5,9%": 90,4 + 5,9 tidak sama dengan 100.','"Kontribusi 9,6%": persentasenya terbalik.'],
+ 'R² = SS Regression ÷ SS Total.')},
+
+{id:'u34',s:6,q:T.clAnova+'Berdasarkan kolom df, berapa jumlah sampel (n) dan jumlah variabel bebas (k)?',
+ o:['n = 29, k = 4','n = 30, k = 4','n = 30, k = 5','n = 25, k = 4'],a:1,
+ e:X(['<b>df (degree of freedom) punya aturan tetap:</b> df Regression = k, df Residual = n − k − 1, df Total = n − 1.',
+  '<b>Cari k:</b> df Regression = 4, jadi <b>k = 4</b> (Service, Product Quality, Reward, Promosi).',
+  '<b>Cari n:</b> df Total = 29 = n − 1, jadi <b>n = 30</b>.',
+  '<b>Cek:</b> df Residual = 30 − 4 − 1 = 25 ✓, cocok dengan tabel.'],
+ ['<b>n = 29</b>: lupa menambah 1.','<b>k = 5</b>: konstanta ikut dihitung, padahal konstanta bukan variabel bebas.','<b>n = 25</b>: itu df Residual.'],
+ 'df Total + 1 = jumlah sampel.')},
+
+{id:'u35',s:6,q:T.anova22+'Tentukan nilai A dan B.',
+ o:['5.293,29 dan 1.019,537','5.293,29 dan 1.014,567','5.673,38 dan 1.012,556','5.973,38 dan 1.018,525'],a:3,
+ e:X(['<b>A ada di kolom SS baris Regression.</b> Aturan: SS Total = SS Regression + SS Residual, sehingga SS Regression = SS Total − SS Residual.',
+  '<b>Hitung A:</b> 14.121,58 − 8.148,20 = <b>5.973,38</b>. (Cek: MS Reg × df Reg = 5.973,38 × 1, sama.)',
+  '<b>B ada di kolom MS baris Residual.</b> Aturan: MS = SS ÷ df.',
+  '<b>Hitung B:</b> 8.148,20 ÷ 8 = <b>1.018,525</b>.',
+  '<b>Cek dengan F:</b> F = MS Reg ÷ MS Res = 5.973,38 ÷ 1.018,525 = 5,865 ✓, sama dengan tabel.'],
+ ['Ketiga opsi lain tidak lolos hitungan SS Total − SS Res maupun SS Res ÷ df.'],
+ 'Rumus kotak kosong: SS Total = SS Reg + SS Res; MS = SS ÷ df; F = MS Reg ÷ MS Res.')},
+
+{id:'u36',s:6,q:T.anovaPQR+'Nilai P, Q, dan R berturut-turut adalah …',
+ o:['1.500; 500; 25','2.540; 846,7; 42,3','1.500; 57,7; 2,9','1.500; 500; 0,04'],a:0,
+ e:X(['<b>P = SS Regression</b> = SS Total − SS Residual = 2.020 − 520 = <b>1.500</b>.',
+  '<b>Q = MS Regression</b> = SS Reg ÷ df Reg = 1.500 ÷ 3 = <b>500</b>.',
+  '<b>MS Residual</b> (dibutuhkan untuk F) = 520 ÷ 26 = <b>20</b>.',
+  '<b>R = F</b> = MS Reg ÷ MS Res = 500 ÷ 20 = <b>25</b>.'],
+ ['<b>2.540</b>: SS Total ditambah, padahal harus dikurangi.','<b>57,7</b> = 1.500 ÷ 26: dibagi df yang salah.','<b>0,04</b> = 20 ÷ 500: pembagian F terbalik.'],
+ 'F selalu = MS Regression ÷ MS Residual (yang Regression di atas).')},
+
+{id:'u37',s:6,q:T.clCoef+'Persamaan regresi yang tepat adalah …',
+ o:['Y = 807,938 − 5,034X<sub>1</sub> + 4,860X<sub>2</sub> + 0,328X<sub>3</sub> + 0,016X<sub>4</sub>','Y = 807,938 − 0,688X<sub>1</sub> + 0,335X<sub>2</sub> + 0,218X<sub>3</sub> + 0,509X<sub>4</sub>','Y = 137,836 + 0,457X<sub>1</sub> + 1,006X<sub>2</sub> + 0,104X<sub>3</sub> + 0,002X<sub>4</sub>','Y = 807,938 + 5,034X<sub>1</sub> + 4,860X<sub>2</sub> + 0,328X<sub>3</sub> + 0,016X<sub>4</sub>'],a:0,
+ e:X(['<b>Persamaan diambil dari kolom B</b> (Unstandardized Coefficients).',
+  '<b>Baris (Constant)</b> → a = 807,938.',
+  '<b>Baris variabel → koefisien, lengkap dengan tandanya:</b> Service −5,034; Product Quality 4,860; Reward 0,328; Promosi 0,016.',
+  '<b>Susun:</b> Y = 807,938 − 5,034X<sub>1</sub> + 4,860X<sub>2</sub> + 0,328X<sub>3</sub> + 0,016X<sub>4</sub>.'],
+ ['Opsi dengan 0,688; 0,335; …: memakai kolom Beta.','Opsi dengan 137,836; 0,457; …: memakai kolom Std. Error.','Opsi "+ 5,034X<sub>1</sub>": tanda minus Service hilang.'],
+ 'Persamaan = kolom B. Tanda minus jangan sampai hilang.')},
+
+{id:'u38',s:6,q:T.clCoef+'Variabel independen manakah yang berpengaruh signifikan terhadap Customer Loyalty (α = 5%)?',
+ o:['Seluruh variabel independen','Hanya Product Quality, Reward, dan Promosi','Tidak ada','Hanya Service, karena t terbesar dalam nilai mutlak'],a:0,
+ e:X(['<b>Pengaruh tiap variabel sendiri-sendiri</b> = uji t (parsial). Lihat kolom <b>Sig.</b> di tabel Coefficients.',
+  '<b>Aturannya:</b> Sig. < 0,05 → signifikan.',
+  '<b>Cek satu per satu:</b> Service .000 ✓, Product Quality .000 ✓, Reward .004 ✓, Promosi .000 ✓.',
+  '<b>Kesimpulan:</b> semuanya < 0,05, jadi <b>seluruh variabel independen</b> signifikan.'],
+ ['"Tanpa Service": Service negatif tetapi tetap signifikan. Tanda hanya menunjukkan arah.','"Tidak ada": semua Sig. kecil.','"Hanya Service": t terbesar tidak membuat variabel lain jadi tidak signifikan.'],
+ 'Signifikan atau tidak dilihat dari Sig., bukan dari tanda koefisien.')},
+
+{id:'u39',s:6,q:T.clCoef+'Variabel bebas yang <b>paling dominan</b> memengaruhi Customer Loyalty adalah …',
+ o:['Product Quality, karena B positif terbesar (4,860)','Promosi, karena t positif terbesar (8,000)','Service, karena |Beta| terbesar (0,688)','Constant, karena nilainya 807,938'],a:2,
+ e:X(['<b>Kenapa tidak pakai B?</b> Satuan tiap X berbeda (skor, rupiah, dan sebagainya), jadi angka B tidak bisa diadu.',
+  '<b>Beta (Standardized)</b> sudah disamakan satuannya, jadi bisa dibandingkan langsung.',
+  '<b>Ambil nilai mutlak Beta</b> (abaikan tanda): Service 0,688; Product Quality 0,335; Reward 0,218; Promosi 0,509.',
+  '<b>Yang terbesar:</b> Service (0,688), jadi Service paling dominan.'],
+ ['"B terbesar": satuan berbeda sehingga tidak bisa dibandingkan.','"t terbesar": t dipakai untuk uji signifikansi, bukan untuk menentukan dominasi.','"Constant": konstanta bukan variabel bebas.'],
+ 'Dominan = |Beta| terbesar.')},
+
+{id:'u40',s:6,q:T.clCoef+'Interpretasi koefisien Service yang tepat adalah …',
+ o:['Jika Service naik 1 satuan, Customer Loyalty naik 5,034 satuan','Jika Service naik 1 satuan, Customer Loyalty turun 5,034 satuan, dengan variabel lain tetap','Jika Service naik 1 satuan, Customer Loyalty turun 0,688 satuan','Service tidak berpengaruh karena koefisiennya negatif'],a:1,
+ e:X(['<b>Ambil B Service:</b> −5,034.',
+  '<b>Tanda minus</b> berarti hubungannya berlawanan arah: X naik, Y turun.',
+  '<b>Besarnya 5,034</b> = perubahan Y untuk tiap kenaikan 1 satuan X.',
+  '<b>Regresi berganda wajib menambahkan</b> "dengan variabel lain tetap" (ceteris paribus).'],
+ ['"Naik 5,034": tanda minusnya diabaikan.','"Turun 0,688": itu nilai Beta, bukan satuan asli.','"Tidak berpengaruh karena negatif": negatif tetap bisa signifikan (Sig. .000).'],
+ 'Template: "Jika X naik 1 satuan, Y naik/turun sebesar |B|, dengan variabel lain tetap."')},
+
+{id:'u41',s:6,q:T.ayamCoef+'Berdasarkan uji t (α = 5%), variabel yang <b>tidak</b> berpengaruh signifikan terhadap Y adalah …',
+ o:['X2 dan X3','X1 dan X4','Semua variabel','X2 saja'],a:1,
+ e:X(['<b>Lihat kolom Sig.</b> (bukan kolom VIF).',
+  '<b>Cek satu per satu:</b> X1 = .331 (> 0,05 ✗), X2 = .001 (< 0,05 ✓), X3 = .006 (✓), X4 = .187 (✗).',
+  '<b>Yang tidak signifikan</b> (Sig. > 0,05): <b>X1 dan X4</b>.'],
+ ['"X2 dan X3": justru keduanya signifikan.','"Semua": X2 dan X3 signifikan.','"X2 saja": X2 signifikan, jadi tidak masuk daftar "tidak signifikan".'],
+ 'Sig. > 0,05 → tidak signifikan.')},
+
+{id:'u42',s:6,q:T.ayamCoef+'Kesimpulan uji multikolinieritas dari kolom VIF adalah …',
+ o:['Bebas multikolinieritas karena Tolerance < 0,10','Hanya X1 yang mengalami multikolinieritas','Seluruh variabel bebas terindikasi multikolinieritas karena VIF > 10','Tidak dapat disimpulkan tanpa uji partial correlation'],a:2,
+ e:X(['<b>Multikolinieritas itu apa?</b> Kondisi ketika variabel bebas saling "kembar" (berkorelasi tinggi satu sama lain).',
+  '<b>Aturan VIF:</b> VIF > 10 → ada gejala multikolinieritas. VIF ≤ 10 → aman.',
+  '<b>Cek:</b> X1 = 52,701; X2 = 18,901; X3 = 29,051; X4 = 39,761. Semuanya > 10.',
+  '<b>Kesimpulan:</b> seluruh variabel terindikasi multikolinieritas.'],
+ ['"Tolerance < 0,10 berarti bebas": terbalik. Tolerance = 1/VIF, jadi Tolerance kecil artinya ada masalah.','"Hanya X1": X2–X4 juga > 10.','"Perlu partial correlation": VIF sudah cukup untuk menyimpulkan.'],
+ 'VIF > 10 → multikolinieritas.')},
+
+{id:'u43',s:6,q:'Berdasarkan output SPSS, penentuan apakah model regresi linear (layak) atau tidak dilihat dari output …',
+ o:['Model Summary','Coefficients','ANOVA','Tidak dapat ditentukan'],a:2,
+ e:X(['<b>Ingat isi tiap tabel:</b> Model Summary berisi R, R², dan DW. Coefficients berisi B, Beta, uji t, dan VIF. ANOVA berisi uji F.',
+  '<b>Linear/layak tidaknya model</b> ditentukan dengan uji F di tabel <b>ANOVA</b>: Sig. < 0,05 → model linear dan layak.',
+  'Pola soal ini muncul di arsip UAS 2021 dan 2022.'],
+ ['Model Summary: untuk R² dan autokorelasi.','Coefficients: untuk uji per variabel.','"Tidak dapat ditentukan": bisa, lewat ANOVA.'],
+ 'Kelayakan model = ANOVA.')},
+
+{id:'u44',s:6,q:T.glej+'Kesimpulan yang tepat dari tabel di atas adalah …',
+ o:['Tidak ada variabel bebas yang berpengaruh terhadap Y','Model tidak mengalami heteroskedastisitas karena seluruh Sig. > 0,05','Model mengalami heteroskedastisitas karena seluruh Sig. > 0,05','Model mengalami multikolinieritas karena Sig. > 0,05'],a:1,
+ e:X(['<b>Baca catatan kaki dulu:</b> "Dependent Variable: <b>abresid</b>". abresid = nilai absolut residual, jadi ini <b>Uji Glejser</b> (uji heteroskedastisitas), bukan regresi utama.',
+  '<b>Aturan Glejser kebalikan dari biasanya:</b> Sig. > 0,05 → <b>bagus</b> (bebas heteroskedastisitas).',
+  '<b>Cek Sig.:</b> X1 .513, X2 .344, X3 .971, X4 .592. Semuanya > 0,05.',
+  '<b>Kesimpulan:</b> model tidak mengalami heteroskedastisitas.'],
+ ['"Tidak ada X yang berpengaruh terhadap Y": salah membaca. Tabel ini tentang residual, bukan Y.','"Mengalami hetero karena Sig. > 0,05": logika terbalik.','"Multikolinieritas": uji multikol pakai VIF, bukan Glejser.'],
+ 'Lihat "abresid" → Glejser → Sig. > 0,05 aman.')},
+
+{id:'u45',s:6,q:T.glej2+'Kesimpulan yang tepat adalah …',
+ o:['Hanya X2 yang berpengaruh signifikan terhadap Y','Model bebas heteroskedastisitas karena mayoritas Sig. > 0,05','Terjadi gejala heteroskedastisitas pada variabel X2','X1 dan X3 mengalami heteroskedastisitas karena Sig. > 0,05'],a:2,
+ e:X(['<b>Catatan kaki "abresid"</b> → Uji Glejser.',
+  '<b>Cek Sig. tiap variabel:</b> X1 .481 (> 0,05, aman), X2 .018 (< 0,05, bermasalah), X3 .956 (aman).',
+  '<b>X2 signifikan memengaruhi residual</b> → ada heteroskedastisitas pada X2.',
+  '<b>Satu variabel bermasalah sudah cukup</b> untuk menyatakan ada gejala. Tidak berlaku aturan suara terbanyak.'],
+ ['"X2 berpengaruh terhadap Y": dibaca seperti regresi biasa, padahal Y-nya abresid.','"Mayoritas aman": tidak ada aturan mayoritas.','"X1 dan X3 hetero karena Sig. > 0,05": logika terbalik.'],
+ 'Glejser: Sig. < 0,05 → ada heteroskedastisitas di variabel itu.')}
 ];
 
-/* ===== MICRO-CHECK per bab ===== */
+/* ===== MICRO-CHECK per bab modul ===== */
 const MICRO={
 1:[
- {q:'Koefisien korelasi r = −0,85 menunjukkan hubungan …',o:['Positif kuat','Negatif kuat','Negatif lemah','Tidak ada hubungan'],a:1,e:'Tanda minus berarti arah <b>negatif</b>, dan |0,85| berada di rentang 0,7–0,9 sehingga <b>kuat</b>.'},
- {q:'Pada garis regresi linear, nilai ∑(y − ŷ) selalu …',o:['Minimum','Sama dengan 0','Sama dengan 1','Sama dengan r<sup>2</sup>'],a:1,e:'Deviasi positif = deviasi negatif, jadi <b>∑(y − ŷ) = 0</b>. Yang minimum adalah ∑(y − ŷ)<sup>2</sup>.'},
- {q:'Variabel wilayah punya 4 kategori. Berapa variabel dummy yang dimasukkan ke model (dengan konstanta)?',o:['4','3','2','1'],a:1,e:'m kategori → <b>m − 1 = 3</b> dummy. Memasukkan 4 dummy beserta konstanta menimbulkan dummy trap (multikolinieritas sempurna).'}],
+ {q:'Koefisien korelasi r = −0,85 menunjukkan hubungan …',o:['Positif kuat','Negatif kuat','Negatif lemah','Tidak ada hubungan'],a:1,
+  e:X(['Lihat tandanya: minus → arah <b>negatif</b> (X naik, Y turun).','Lihat angkanya tanpa tanda: 0,85 → masuk rentang 0,7–0,9 = <b>kuat</b>.','Gabungkan: <b>negatif kuat</b>.'],null,'Tanda = arah, angka = kekuatan.')},
+ {q:'Pada garis regresi linear, nilai ∑(y − ŷ) selalu …',o:['Minimum','Sama dengan 0','Sama dengan 1','Sama dengan r<sup>2</sup>'],a:1,
+  e:X(['(y − ŷ) = selisih titik asli dengan garis. Titik di atas garis selisihnya positif, titik di bawah garis negatif.','Garis regresi pas di tengah, sehingga jumlah plus dan minus saling menghapus: <b>∑(y − ŷ) = 0</b>.','Yang <b>minimum</b> adalah ∑(y − ŷ)², yaitu jumlah kuadratnya (makanya disebut least squares).'],null,'Jumlah selisih = 0; jumlah kuadrat selisih = minimum.')},
+ {q:'Variabel wilayah punya 4 kategori. Berapa variabel dummy yang dimasukkan ke model (dengan konstanta)?',o:['4','3','2','1'],a:1,
+  e:X(['Aturan: dummy = jumlah kategori − 1.','4 − 1 = <b>3</b>. Satu wilayah jadi pembanding.','Kalau 4 dummy dimasukkan bersama konstanta → dummy trap.'],null,'m kategori → m − 1 dummy.')}],
 2:[
- {q:'Uji Glejser menghasilkan Sig. X1 = 0,030. Artinya …',o:['X1 bebas heteroskedastisitas','Ada heteroskedastisitas pada X1','X1 berpengaruh terhadap Y','Residual normal'],a:1,e:'Pada Glejser, Sig. &lt; 0,05 berarti X memengaruhi |e| → <b>ada heteroskedastisitas</b>. Logikanya terbalik dari uji t biasa.'},
- {q:'DW = 2,50 dengan dL = 0,9864 dan dU = 1,7855. Kesimpulannya …',o:['Tidak ada autokorelasi','Autokorelasi negatif','Tidak dapat disimpulkan','Autokorelasi positif'],a:2,e:'4 − dU = 2,2145 dan 4 − dL = 3,0136. DW 2,50 berada di antaranya (zona ragu-ragu) → <b>tidak dapat disimpulkan</b>.'},
- {q:'Sebuah variabel memiliki VIF = 4,2. Kesimpulannya …',o:['Ada multikolinieritas','Aman, tidak ada gejala multikolinieritas','Tidak normal','Ada autokorelasi'],a:1,e:'VIF ≤ 10 → <b>aman</b>. Gejala multikolinieritas baru muncul bila VIF &gt; 10.'}],
+ {q:'Uji Glejser menghasilkan Sig. X1 = 0,030. Artinya …',o:['X1 bebas heteroskedastisitas','Ada heteroskedastisitas pada X1','X1 berpengaruh terhadap Y','Residual normal'],a:1,
+  e:X(['Glejser = regresi |residual| terhadap X.','Sig. 0,030 < 0,05 → X1 signifikan memengaruhi besar-kecilnya residual.','Residual dipengaruhi X berarti variansnya tidak konstan → <b>ada heteroskedastisitas</b>.'],null,'Glejser: Sig. < 0,05 = masalah.')},
+ {q:'DW = 2,50 dengan dL = 0,9864 dan dU = 1,7855. Kesimpulannya …',o:['Tidak ada autokorelasi','Autokorelasi negatif','Tidak dapat disimpulkan','Autokorelasi positif'],a:2,
+  e:X(['Hitung batas kanan: 4 − dU = 2,2145 dan 4 − dL = 3,0136.','Letakkan 2,50: di antara 2,2145 dan 3,0136 → zona ragu-ragu kanan.','Kesimpulan: <b>tidak dapat disimpulkan</b>.'],null,'Zona aman hanya dU sampai 4 − dU.')},
+ {q:'Sebuah variabel memiliki VIF = 4,2. Kesimpulannya …',o:['Ada multikolinieritas','Aman, tidak ada gejala multikolinieritas','Tidak normal','Ada autokorelasi'],a:1,
+  e:X(['Batas VIF = 10.','4,2 ≤ 10 → <b>aman</b>.'],null,'VIF > 10 baru masalah.')}],
 3:[
- {q:'Catatan kaki tabel Coefficients berbunyi "Dependent Variable: abresid". Tabel itu adalah output …',o:['Regresi utama','Uji Glejser (heteroskedastisitas)','Uji normalitas','Uji autokorelasi'],a:1,e:'abresid = nilai absolut residual, yaitu variabel dependen pada <b>Uji Glejser</b>. Di tabel ini, Sig. &gt; 0,05 berarti aman.'},
- {q:'Tabel ANOVA menunjukkan df Regression = 2 dan df Residual = 17. Berapa jumlah sampel n?',o:['19','20','17','21'],a:1,e:'df Total = 2 + 17 = 19 = n − 1, jadi <b>n = 20</b>. Cek: df Res = n − k − 1 = 20 − 2 − 1 = 17 ✓.'},
- {q:'Persamaan regresi disusun dari kolom …',o:['Beta','B (Unstandardized Coefficients)','t','Std. Error'],a:1,e:'Persamaan memakai <b>B</b>. Beta hanya untuk membandingkan variabel mana yang paling dominan.'}],
+ {q:'Catatan kaki tabel Coefficients berbunyi "Dependent Variable: abresid". Tabel itu adalah output …',o:['Regresi utama','Uji Glejser (heteroskedastisitas)','Uji normalitas','Uji autokorelasi'],a:1,
+  e:X(['abresid = <b>ab</b>solute <b>resid</b>ual (nilai mutlak residual).','Regresi dengan abresid sebagai Y adalah <b>Uji Glejser</b>.'],null,'abresid → Glejser.')},
+ {q:'Tabel ANOVA menunjukkan df Regression = 2 dan df Residual = 17. Berapa jumlah sampel n?',o:['19','20','17','21'],a:1,
+  e:X(['df Total = df Reg + df Res = 2 + 17 = 19.','df Total = n − 1 → n = 19 + 1 = <b>20</b>.'],null,'n = df Total + 1.')},
+ {q:'Persamaan regresi disusun dari kolom …',o:['Beta','B (Unstandardized Coefficients)','t','Std. Error'],a:1,
+  e:X(['Persamaan regresi memakai satuan asli, jadi ambil kolom <b>B</b>.','Beta hanya untuk menentukan variabel paling dominan.'],null,'Persamaan = B.')}],
 4:[
- {q:'Banyak cara memilih juara 1, 2, dan 3 dari 10 peserta adalah …',o:['120','720','1.000','30'],a:1,e:'Urutan juara penting → permutasi: <sub>10</sub>P<sub>3</sub> = 10 × 9 × 8 = <b>720</b>. 120 adalah kombinasi.'},
- {q:'Banyak cara memilih 2 perwakilan dari 6 orang adalah …',o:['30','15','12','36'],a:1,e:'Perwakilan tanpa jabatan → kombinasi: <sub>6</sub>C<sub>2</sub> = (6 × 5)/2 = <b>15</b>. 30 adalah <sub>6</sub>P<sub>2</sub>.'}],
+ {q:'Banyak cara memilih juara 1, 2, dan 3 dari 10 peserta adalah …',o:['120','720','1.000','30'],a:1,
+  e:X(['Juara 1-2-3 → urutan penting → permutasi.','Slot: juara 1 = 10 pilihan, juara 2 = 9, juara 3 = 8.','10 × 9 × 8 = <b>720</b>.'],null,'Urutan penting → permutasi.')},
+ {q:'Banyak cara memilih 2 perwakilan dari 6 orang adalah …',o:['30','15','12','36'],a:1,
+  e:X(['Perwakilan tanpa jabatan → urutan tidak penting → kombinasi.','<sub>6</sub>C<sub>2</sub> = (6 × 5) ÷ (2 × 1) = 30 ÷ 2 = <b>15</b>.'],null,'Memilih kelompok → kombinasi.')}],
 5:[
- {q:'Kejadian Poisson dengan λ = 3. P(X = 0) = … (e<sup>−3</sup> = 0,0498)',o:['0,0498','0,1494','0,9502','0,2240'],a:0,e:'P(0) = e<sup>−3</sup> · 3<sup>0</sup>/0! = e<sup>−3</sup> = <b>0,0498</b> (ingat 0! = 1 dan 3<sup>0</sup> = 1).'},
- {q:'Tabel binomial kumulatif: P(X ≤ 2) = 0,973 dan P(X ≤ 1) = 0,819. Berapa P(X = 2)?',o:['0,973','0,819','0,154','1,792'],a:2,e:'Tabel kumulatif harus dikurangkan: 0,973 − 0,819 = <b>0,154</b> (contoh slide bayi imunisasi).'}],
+ {q:'Kejadian Poisson dengan λ = 3. P(X = 0) = … (e<sup>−3</sup> = 0,0498)',o:['0,0498','0,1494','0,9502','0,2240'],a:0,
+  e:X(['Rumus: e<sup>−λ</sup> × λ<sup>x</sup> ÷ x!.','x = 0: 3<sup>0</sup> = 1 dan 0! = 1.','Jadi P(0) = e<sup>−3</sup> × 1 ÷ 1 = <b>0,0498</b>.'],null,'Pangkat 0 dan 0! sama-sama bernilai 1.')},
+ {q:'Tabel binomial kumulatif: P(X ≤ 2) = 0,973 dan P(X ≤ 1) = 0,819. Berapa P(X = 2)?',o:['0,973','0,819','0,154','1,792'],a:2,
+  e:X(['Tabel kumulatif = peluang "sampai dengan x".','P(X = 2) = P(X ≤ 2) − P(X ≤ 1).','0,973 − 0,819 = <b>0,154</b>.'],null,'Tepat x dari tabel kumulatif = baris x dikurangi baris x − 1.')}],
 6:[
- {q:'Dua dadu dilempar dan diketahui jumlah matanya 6. Peluang salah satu dadu bermata 2 adalah …',o:['2/36','2/5','5/36','1/6'],a:1,e:'Ruang sampel menyempit menjadi B = {(1,5),(2,4),(3,3),(4,2),(5,1)} → 5 anggota. Yang memuat angka 2 ada 2, jadi <b>2/5</b>.'},
- {q:'Mesin A, B, C memproduksi 60%, 30%, 10% dengan tingkat rusak 2%, 3%, 4%. P(R) = 0,025. Berapa P(A | R)?',o:['0,012','0,48','0,60','0,16'],a:1,e:'P(A | R) = (0,60 × 0,02) ÷ 0,025 = 0,012 ÷ 0,025 = <b>0,48</b>. 0,012 adalah peluang gabungan; 0,16 adalah P(C | R).'}],
+ {q:'Dua dadu dilempar dan diketahui jumlah matanya 6. Peluang salah satu dadu bermata 2 adalah …',o:['2/36','2/5','5/36','1/6'],a:1,
+  e:X(['"Diketahui jumlah 6" → ruang sampel menyempit ke pasangan berjumlah 6: (1,5), (2,4), (3,3), (4,2), (5,1) → 5 pasangan.','Yang memuat angka 2: (2,4) dan (4,2) → 2 pasangan.','Peluang = <b>2/5</b>.'],null,'Peluang bersyarat = hitung ulang di ruang sampel yang sudah menyempit.')},
+ {q:'Mesin A, B, C memproduksi 60%, 30%, 10% dengan tingkat rusak 2%, 3%, 4%. P(R) = 0,025. Berapa P(A | R)?',o:['0,012','0,48','0,60','0,16'],a:1,
+  e:X(['Jalur A rusak = 0,60 × 0,02 = 0,012.','Bagi dengan total rusak: 0,012 ÷ 0,025 = <b>0,48</b>.'],null,'Bayes = jalur ÷ total.')}],
 7:[
- {q:'Kolesterol μ = 215, σ = 45. P(X &gt; 250) jika tabel luas 0→Z memberi L(0,78) = 0,2823 adalah …',o:['0,2823','0,7823','0,2177','0,5000'],a:2,e:'Z = 35/45 = 0,78. Ekor kanan: 0,5 − 0,2823 = <b>0,2177</b>.'},
- {q:'Untuk P(−z<sub>1</sub> &lt; Z &lt; +z<sub>2</sub>) dengan tabel luas 0→Z, kedua luas tabel …',o:['Dikurangkan','Dijumlahkan','Dikalikan','Dikurangkan dari 0,5'],a:1,e:'Beda sisi (area melewati 0) → <b>jumlahkan</b> L(z<sub>1</sub>) + L(z<sub>2</sub>). Pengurangan dipakai bila dua batas berada di sisi yang sama.'}]
+ {q:'Kolesterol μ = 215, σ = 45. P(X > 250) jika tabel luas 0→Z memberi L(0,78) = 0,2823 adalah …',o:['0,2823','0,7823','0,2177','0,5000'],a:2,
+  e:X(['Z = (250 − 215) ÷ 45 = 35 ÷ 45 = 0,78.','"Lebih dari" → ekor kanan.','Separuh kurva = 0,5, lalu kurangi luas 0→Z: 0,5 − 0,2823 = <b>0,2177</b>.'],null,'Ekor → 0,5 − luas tabel.')},
+ {q:'Untuk P(−z<sub>1</sub> < Z < +z<sub>2</sub>) dengan tabel luas 0→Z, kedua luas tabel …',o:['Dikurangkan','Dijumlahkan','Dikalikan','Dikurangkan dari 0,5'],a:1,
+  e:X(['Daerah dari kiri 0 sampai kanan 0 → melewati tengah.','Luas kiri (0 ke −z<sub>1</sub>) + luas kanan (0 ke z<sub>2</sub>) → <b>jumlahkan</b>.'],null,'Beda sisi → jumlah.')}]
 };
 
-/* Urutan opsi diacak tetap (deterministik per id) supaya posisi kunci tidak berpola */
+/* urutan opsi diacak tetap per id supaya posisi kunci tidak berpola */
 (function(){
  const seed=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return ()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return ((h^=h>>>16)>>>0)/4294967296}};
  const mix=(q,key)=>{const r=seed(key),p=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}q.o=p.map(i=>q.o[i]);q.a=p.indexOf(q.a)};
- QUESTIONS.forEach(q=>mix(q,q.id+'#v19'));
+ QUESTIONS.forEach((q,i)=>{q.n=i+1;mix(q,q.id+'#s40')});
  Object.keys(MICRO).forEach(b=>MICRO[b].forEach((q,j)=>mix(q,'m'+b+'-'+j)));
 })();
 
@@ -1095,17 +1581,17 @@ document.querySelectorAll('.mc').forEach(box=>{
 });
 
 /* ================= Mesin drill ================= */
-const KEY='statbis-drill-v1',QM=new Map(QUESTIONS.map(q=>[q.id,q]));
+const KEY='statbis-drill-v2',QM=new Map(QUESTIONS.map(q=>[q.id,q]));
 let S={ans:{},flag:{},set:{bab:'all',shuf:false,auto:false},best:0,ses:null};
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.ans)S=Object.assign(S,d)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const fIds=()=>QUESTIONS.filter(q=>S.set.bab==='all'||q.bab===+S.set.bab).map(q=>q.id);
+const fIds=()=>QUESTIONS.filter(q=>S.set.bab==='all'||q.s===+S.set.bab).map(q=>q.id);
 const weak=ids=>ids.filter(id=>(S.ans[id]&&!S.ans[id].ok)||S.flag[id]);
 let timer=null,showingSum=false;
 
 const fBab=$('fBab');
-fBab.innerHTML='<option value="all">Semua bab (50 soal)</option>'+Object.keys(BAB).map(b=>'<option value="'+b+'">Bab '+b+' · '+BAB[b]+' ('+QUESTIONS.filter(q=>q.bab===+b).length+')</option>').join('');
+fBab.innerHTML='<option value="all">Paket lengkap: 45 soal (urutan UAS)</option>'+Object.keys(SEC).map(b=>'<option value="'+b+'">'+SECNO[b]+' · '+SEC[b]+'</option>').join('');
 fBab.value=S.set.bab;$('fShuf').checked=S.set.shuf;$('fAuto').checked=S.set.auto;
 
 function newSes(mode){
@@ -1126,12 +1612,12 @@ function render(){
  $('sF').textContent=ids.filter(id=>S.flag[id]).length;
  $('sMode').textContent=ses.mode==='retry'?'Mode: ulangi salah/ragu':'';
  const w=weak(fIds()).length;$('bRetry').textContent='Ulangi salah/ragu ('+w+')';
- $('grid').innerHTML=ids.map((id,k)=>{const a=S.ans[id];return '<button type="button" class="g'+(a?(a.ok?' gok':' gno'):'')+(S.flag[id]?' gfl':'')+(k===ses.i&&!showingSum?' gcur':'')+'" data-k="'+k+'" aria-label="Soal '+(k+1)+'">'+(k+1)+'</button>'}).join('');
+ $('grid').innerHTML=ids.map((id,k)=>{const a=S.ans[id];return '<button type="button" class="g'+(a?(a.ok?' gok':' gno'):'')+(S.flag[id]?' gfl':'')+(k===ses.i&&!showingSum?' gcur':'')+'" data-k="'+k+'" aria-label="Soal nomor '+QM.get(id).n+'">'+QM.get(id).n+'</button>'}).join('');
  $('summary').hidden=!showingSum;$('quiz').hidden=showingSum;
  if(showingSum){renderSum();return}
  const id=ids[ses.i],q=QM.get(id),perm=ses.perm[id]||[0,1,2,3];
  const card=$('card');
- card.innerHTML='<div class="qc" data-id="'+id+'"><div class="qh"><span class="bt">Bab '+q.bab+' · '+BAB[q.bab]+'</span><span>Soal '+(ses.i+1)+' / '+n+'</span>'+(S.flag[id]?'<span class="fl">Ragu-ragu</span>':'')+'</div><div class="qq">'+q.q+'</div><div class="ops">'+opsHTML(q,perm)+'</div><div class="fb" hidden></div></div>';
+ card.innerHTML='<div class="qc" data-id="'+id+'"><div class="qh"><span class="bt">No. '+q.n+' · '+SEC[q.s]+'</span><span>Soal '+(ses.i+1)+' dari '+n+'</span>'+(S.flag[id]?'<span class="fl">Ragu-ragu</span>':'')+'</div><div class="qq">'+q.q+'</div><div class="ops">'+opsHTML(q,perm)+'</div><div class="fb" hidden></div></div>';
  if(S.ans[id])applyAns(card.firstChild,q,perm,S.ans[id].c);
  $('bFlag').textContent=S.flag[id]?'Hapus tanda ragu (R)':'Tandai ragu (R)';$('bFlag').classList.toggle('act',!!S.flag[id]);
  $('bPrev').disabled=ses.i===0;$('bNext').textContent=ses.i===n-1?'Lihat ringkasan →':'Berikutnya →';
@@ -1150,14 +1636,14 @@ function scrollCard(){const r=$('card').getBoundingClientRect();if(r.top<60||r.t
 function toggleFlag(){if(showingSum)return;const id=S.ses.ids[S.ses.i];if(S.flag[id])delete S.flag[id];else S.flag[id]=true;save();render()}
 function renderSum(){
  const ids=S.ses.ids,rows=[];let tA=0,tO=0;
- Object.keys(BAB).forEach(b=>{const bi=ids.filter(id=>QM.get(id).bab===+b);if(!bi.length)return;
+ Object.keys(SEC).forEach(b=>{const bi=ids.filter(id=>QM.get(id).s===+b);if(!bi.length)return;
   const ans=bi.filter(id=>S.ans[id]),ok=ans.filter(id=>S.ans[id].ok).length;tA+=ans.length;tO+=ok;
   const p=ans.length?Math.round(ok/ans.length*100):0;
-  rows.push('<tr><td>Bab '+b+' · '+BAB[b]+'</td><td>'+ok+' / '+bi.length+'</td><td><div class="acc"><i style="width:'+p+'%" class="'+(p>=80?'hi':p>=50?'md':'lo')+'"></i></div></td><td><b>'+(ans.length?p+'%':'–')+'</b></td></tr>')});
+  rows.push('<tr><td>'+SECNO[b]+' · '+SEC[b]+'</td><td>'+ok+' / '+bi.length+'</td><td><div class="acc"><i style="width:'+p+'%" class="'+(p>=80?'hi':p>=50?'md':'lo')+'"></i></div></td><td><b>'+(ans.length?p+'%':'–')+'</b></td></tr>')});
  const w=weak(fIds()).length,all=tA===ids.length,pct=tA?Math.round(tO/tA*100):0;
  $('summary').innerHTML='<h3>Ringkasan sesi</h3><p class="big">'+pct+'% <small>akurasi · '+tO+' benar dari '+tA+' dijawab'+(all?'':' ('+(ids.length-tA)+' belum dijawab)')+' · streak terbaik '+S.best+'</small></p>'+
   (w===0&&all?'<p class="cel">Semua soal di filter ini sudah dikuasai 100%.</p>':'')+
-  '<div class="scroll"><table class="sumt"><thead><tr><th>Bab</th><th>Benar</th><th>Akurasi</th><th></th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'+
+  '<div class="scroll"><table class="sumt"><thead><tr><th>Bagian</th><th>Benar</th><th>Akurasi</th><th></th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'+
   '<div class="sbt"><button type="button" class="btn2 pri" data-act="retry"'+(w?'':' disabled')+'>Ulangi yang salah / ragu ('+w+')</button><button type="button" class="btn2" data-act="all">Ulangi semua soal filter ini</button><button type="button" class="btn2" data-act="back">← Kembali ke soal</button></div>';
 }
 $('summary').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(a==='retry')newSes('retry');else if(a==='all')newSes('all');else if(a==='back'){showingSum=false;render()}});
